@@ -100,8 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (currentPath === '/about.html' || currentPath === '/about') {
         const aboutDropdown = panel.querySelector('[data-nav-dropdown]');
-        const aboutBtn = panel.querySelector('[data-nav-about-toggle]');
+        const aboutPage = panel.querySelector('.nav-dropdown__page');
         if (aboutDropdown) aboutDropdown.classList.add('is-active');
-        if (aboutBtn) aboutBtn.classList.add('is-active');
+        if (aboutPage) aboutPage.classList.add('is-active');
     }
 });

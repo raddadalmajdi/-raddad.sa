@@ -170,15 +170,18 @@
                 <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
                 <a href="/admin.html" class="nav-admin-link" data-nav-admin>دخول الأدمن</a>
                                 <div class="nav-dropdown" data-nav-dropdown>
-                    <button type="button" class="nav-dropdown__toggle" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle>
-                        من نحن
+                <div class="nav-dropdown__head">
+                    <a href="/about.html" class="nav-dropdown__page">من نحن</a>
+                    <button type="button" class="nav-dropdown__caret" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle aria-label="أقسام من نحن">
+                        <span class="nav-dropdown__caret-icon" aria-hidden="true"></span>
                     </button>
-                    <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
-                        <a href="/about.html#about-intro">نبذة عن رداد</a>
-                        <a href="/about.html#about-freelance">شهادة العمل الحر</a>
-                        <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
-                    </div>
                 </div>
+                <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
+                    <a href="/about.html#about-intro">نبذة عن رداد</a>
+                    <a href="/about.html#about-freelance">شهادة العمل الحر</a>
+                    <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
+                </div>
+            </div>
 
                 <a href="/contact.html">تواصل</a>
             </nav>

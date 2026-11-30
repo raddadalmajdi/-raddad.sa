@@ -31,15 +31,21 @@ export function SiteNav() {
           </a>
           <a href="/pay.html">الدفع</a>
           <div className="nav-dropdown" data-nav-dropdown>
-            <button
-              type="button"
-              className="nav-dropdown__toggle"
-              aria-expanded="false"
-              aria-controls="nav-about-menu"
-              data-nav-about-toggle
-            >
-              من نحن
-            </button>
+            <div className="nav-dropdown__head">
+              <a href="/about.html" className="nav-dropdown__page">
+                من نحن
+              </a>
+              <button
+                type="button"
+                className="nav-dropdown__caret"
+                aria-expanded="false"
+                aria-controls="nav-about-menu"
+                data-nav-about-toggle
+                aria-label="أقسام من نحن"
+              >
+                <span className="nav-dropdown__caret-icon" aria-hidden="true" />
+              </button>
+            </div>
             <div
               className="nav-dropdown__menu"
               id="nav-about-menu"

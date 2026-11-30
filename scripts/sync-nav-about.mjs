@@ -7,9 +7,12 @@ import path from 'node:path';
 const ROOT = process.cwd();
 
 const DROPDOWN = `                <div class="nav-dropdown" data-nav-dropdown>
-                    <button type="button" class="nav-dropdown__toggle" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle>
-                        من نحن
-                    </button>
+                    <div class="nav-dropdown__head">
+                        <a href="/about.html" class="nav-dropdown__page">من نحن</a>
+                        <button type="button" class="nav-dropdown__caret" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle aria-label="أقسام من نحن">
+                            <span class="nav-dropdown__caret-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                     <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
                         <a href="/about.html#about-intro">نبذة عن رداد</a>
                         <a href="/about.html#about-freelance">شهادة العمل الحر</a>

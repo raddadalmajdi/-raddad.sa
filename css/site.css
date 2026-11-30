@@ -176,45 +176,65 @@ h1, h2, h3, h4 {
     position: relative;
 }
 
-.nav-dropdown__toggle {
+.nav-dropdown__head {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+}
+
+.nav-dropdown__page {
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 8px;
     padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--green-800);
+    font-size: 0.9rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown__page:hover,
+.nav-dropdown__page.is-active,
+.nav-dropdown.is-active > .nav-dropdown__head .nav-dropdown__page {
+    background: var(--green-50);
+    color: var(--green-700);
+}
+
+.nav-dropdown__caret {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     border: 0;
     border-radius: 8px;
     background: transparent;
     color: var(--green-800);
-    font: inherit;
-    font-size: 0.9rem;
     cursor: pointer;
-    text-align: inherit;
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-.nav-dropdown__toggle::after {
-    content: "";
+.nav-dropdown__caret:hover,
+.nav-dropdown.is-open > .nav-dropdown__head .nav-dropdown__caret {
+    background: var(--green-50);
+    color: var(--green-700);
+}
+
+.nav-dropdown__caret-icon {
     width: 7px;
     height: 7px;
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
-    opacity: 0.65;
-    flex-shrink: 0;
+    opacity: 0.75;
     transition: transform 0.2s ease;
 }
 
-.nav-dropdown.is-open .nav-dropdown__toggle::after {
+.nav-dropdown.is-open .nav-dropdown__caret-icon {
     transform: rotate(-135deg);
-}
-
-.nav-dropdown__toggle:hover,
-.nav-dropdown__toggle.is-active,
-.nav-dropdown.is-active > .nav-dropdown__toggle {
-    background: var(--green-50);
-    color: var(--green-700);
 }
 
 .nav-dropdown__menu {
@@ -247,11 +267,19 @@ h1, h2, h3, h4 {
         align-self: center;
     }
 
-    .nav-dropdown__toggle {
+    .nav-dropdown__head {
         width: auto;
+    }
+
+    .nav-dropdown__page {
         padding: 8px 10px;
         white-space: nowrap;
         font-size: 0.88rem;
+    }
+
+    .nav-dropdown__caret {
+        min-width: 36px;
+        min-height: 36px;
     }
 
     .nav-dropdown__menu {

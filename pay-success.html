@@ -5,16 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>تم الدفع | raddad.sa</title>
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="/css/site.css?v=20261121">
+    <link rel="stylesheet" href="/css/site.css?v=20261130e">
     <link rel="stylesheet" href="/css/platform.css">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="platform-body">
     <header class="site-nav">
-        <div class="site-nav__inner">
-            <a class="nav-brand" href="/"><img class="nav-logo" src="/assets/logo.png" alt="" width="40" height="42"><span>رّداد · raddad.sa</span></a>
-        </div>
-    </header>
+    <div class="site-nav__inner">
+        <a class="nav-brand" href="/">
+            <img class="nav-logo" src="/assets/logo.png" srcset="/assets/logo.png 1x, /assets/logo@2x.png 2x" alt="" width="40" height="42" loading="eager" decoding="async">
+            <span>رّداد · raddad.sa</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+        <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/services.html">الخدمات</a>
+            <a href="/store-services.html">واتساب ذكي</a>
+            <a href="/request.html">طلب فكرة</a>
+            <div class="nav-dropdown" data-nav-dropdown>
+                <div class="nav-dropdown__head">
+                    <a href="/about.html" class="nav-dropdown__page">من نحن</a>
+                    <button type="button" class="nav-dropdown__caret" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle aria-label="أقسام من نحن">
+                        <span class="nav-dropdown__caret-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
+                    <a href="/about.html#about-intro">نبذة</a>
+                    <a href="/about.html#about-freelance">العمل الحر</a>
+                    <a href="/about.html#about-badges">التوثيق</a>
+                </div>
+            </div>
+            <a href="/contact.html">تواصل</a>
+            <div class="nav-account" role="group" aria-label="دخول المنصة">
+                <a href="/login.html?tab=register" class="nav-account__btn nav-account__btn--client" data-nav-client>إنشاء حساب</a>
+                <a href="/admin.html" class="nav-account__btn nav-account__btn--admin" data-nav-admin>دخول الأدمن</a>
+            </div>
+        </nav>
+    </div>
+</header>
     <main class="container page">
         <h1>شكراً لك</h1>
         <p id="pay-success-status" class="status-banner status-banner--ok">جاري التحقق من العملية…</p>

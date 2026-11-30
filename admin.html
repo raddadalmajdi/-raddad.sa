@@ -10,45 +10,27 @@
     <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css?v=20261121">
+    <link rel="stylesheet" href="/css/site.css?v=20261130e">
     <link rel="stylesheet" href="/css/platform.css">
     <link rel="stylesheet" href="/css/admin-cockpit.css">
 </head>
 <body class="platform-body platform-body--admin" data-allow-admin-nav="1">
 
-    <!-- شريط التنقل العلوي -->
     <header class="site-nav">
         <div class="site-nav__inner">
             <a class="nav-brand" href="/">
                 <img class="nav-logo" src="/assets/logo.png" srcset="/assets/logo.png 1x, /assets/logo@2x.png 2x" alt="" width="40" height="42" decoding="async">
-                <span>رّداد · raddad.sa</span>
+                <span>رّداد · لوحة الأدمن</span>
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
             <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
                 <a href="/">الرئيسية</a>
-                <a href="/services.html">الخدمات</a>
-                <a href="/store-services.html">خدمات المتاجر</a>
-                <a href="/pricing.html">الأسعار والدفع</a>
-                <a href="/work.html">الأعمال</a>
-                <a href="/process.html">آلية العمل</a>
-                <a href="/request.html">طلب فكرة</a>
-                <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
-                <a href="/admin.html" class="nav-admin-link" data-nav-admin>دخول الأدمن</a>
-                                <div class="nav-dropdown" data-nav-dropdown>
-                <div class="nav-dropdown__head">
-                    <a href="/about.html" class="nav-dropdown__page">من نحن</a>
-                    <button type="button" class="nav-dropdown__caret" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle aria-label="أقسام من نحن">
-                        <span class="nav-dropdown__caret-icon" aria-hidden="true"></span>
-                    </button>
+                <a href="/admin-contracts.html">العقود</a>
+                <a href="/client.html">بوابة العملاء</a>
+                <div class="nav-account" role="group" aria-label="دخول المنصة">
+                    <a href="/login.html?tab=register" class="nav-account__btn nav-account__btn--client" data-nav-client>إنشاء حساب</a>
+                    <a href="/admin.html" class="nav-account__btn nav-account__btn--admin is-active" data-nav-admin>لوحة الأدمن</a>
                 </div>
-                <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
-                    <a href="/about.html#about-intro">نبذة عن رداد</a>
-                    <a href="/about.html#about-freelance">شهادة العمل الحر</a>
-                    <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
-                </div>
-            </div>
-
-                <a href="/contact.html">تواصل</a>
             </nav>
         </div>
     </header>

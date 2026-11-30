@@ -7,26 +7,24 @@
     <meta name="description" content="رّداد — تطوير تطبيقات iOS وAndroid ومنصات رقمية. من الفكرة إلى النشر، مع حلول جاهزة مثل واتساب ذكي للأعمال.">
     <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="stylesheet" href="/css/site.css?v=20261130c">
+    <link rel="stylesheet" href="/css/site.css?v=20261130e">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="home-short">
 
     <header class="site-nav">
-        <div class="site-nav__inner">
-            <a class="nav-brand" href="/">
-                <img class="nav-logo" src="/assets/logo.png" srcset="/assets/logo.png 1x, /assets/logo@2x.png 2x" alt="" width="40" height="42" loading="eager" decoding="async">
-                <span>رّداد · raddad.sa</span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
-            <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
-                <a href="/" aria-current="page">الرئيسية</a>
-                <a href="/services.html">الخدمات</a>
-                <a href="/work.html">الأعمال</a>
-                <a href="/pricing.html">المنتجات</a>
-                <a href="/store-services.html">واتساب ذكي</a>
-                <a href="/pay.html">الدفع</a>
-                <div class="nav-dropdown" data-nav-dropdown>
+    <div class="site-nav__inner">
+        <a class="nav-brand" href="/">
+            <img class="nav-logo" src="/assets/logo.png" srcset="/assets/logo.png 1x, /assets/logo@2x.png 2x" alt="" width="40" height="42" loading="eager" decoding="async">
+            <span>رّداد · raddad.sa</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+        <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/services.html">الخدمات</a>
+            <a href="/store-services.html">واتساب ذكي</a>
+            <a href="/request.html">طلب فكرة</a>
+            <div class="nav-dropdown" data-nav-dropdown>
                 <div class="nav-dropdown__head">
                     <a href="/about.html" class="nav-dropdown__page">من نحن</a>
                     <button type="button" class="nav-dropdown__caret" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle aria-label="أقسام من نحن">
@@ -34,16 +32,19 @@
                     </button>
                 </div>
                 <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
-                    <a href="/about.html#about-intro">نبذة عن رداد</a>
-                    <a href="/about.html#about-freelance">شهادة العمل الحر</a>
-                    <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
+                    <a href="/about.html#about-intro">نبذة</a>
+                    <a href="/about.html#about-freelance">العمل الحر</a>
+                    <a href="/about.html#about-badges">التوثيق</a>
                 </div>
             </div>
-                <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
-                <a href="/contact.html">تواصل</a>
-            </nav>
-        </div>
-    </header>
+            <a href="/contact.html">تواصل</a>
+            <div class="nav-account" role="group" aria-label="دخول المنصة">
+                <a href="/login.html?tab=register" class="nav-account__btn nav-account__btn--client" data-nav-client>إنشاء حساب</a>
+                <a href="/admin.html" class="nav-account__btn nav-account__btn--admin" data-nav-admin>دخول الأدمن</a>
+            </div>
+        </nav>
+    </div>
+</header>
 
     <main class="container page home-platform">
 
@@ -57,8 +58,8 @@
                     لدينا أيضاً <strong>خدمات جاهزة</strong> (مثل واتساب للأعمال) عندما تحتاج تشغيلاً سريعاً.
                 </p>
                 <div class="actions home-hero__actions home-hero-platform__actions">
-                    <a href="/request.html" class="btn btn-primary">سجّل فكرة تطبيقك</a>
-                    <a href="/about.html" class="btn btn-secondary">من نحن والتوثيق</a>
+                    <a href="/login.html?tab=register" class="btn btn-primary">إنشاء حساب عميل</a>
+                    <a href="/request.html" class="btn btn-secondary">طلب تطبيق</a>
                 </div>
             </div>
             <div class="hero-logo-stage" aria-hidden="true">
@@ -116,15 +117,6 @@
             </p>
         </section>
 
-        <section class="home-block home-steps" aria-labelledby="steps-heading">
-            <h2 id="steps-heading" class="home-block__title">كيف نبدأ؟</h2>
-            <ol class="home-steps__list">
-                <li><span class="home-steps__n">1</span> فكرة أو منتج جاهز</li>
-                <li><span class="home-steps__n">2</span> عرض سعر أو دفع ميسر</li>
-                <li><span class="home-steps__n">3</span> تطوير أو تفعيل خلال الأيام المتفق عليها</li>
-            </ol>
-        </section>
-
         <footer class="site-footer site-footer--compact">
             <nav class="site-footer__legal" aria-label="روابط سريعة">
                 <a href="/pricing.html">المنتجات</a>
@@ -141,6 +133,7 @@
         </footer>
     </main>
 
+    <script src="/js/firebase-config.js"></script>
     <script type="module" src="/js/navAuth.bundle.js"></script>
     <script src="/js/nav.js?v=20261130d" defer></script>
     <script src="/js/platform-guard.js" defer></script>

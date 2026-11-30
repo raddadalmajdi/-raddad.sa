@@ -172,6 +172,64 @@ h1, h2, h3, h4 {
     }
 }
 
+.nav-account {
+    display: flex;
+    gap: 8px;
+    padding: 10px 8px 4px;
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.nav-account__btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.nav-account__btn--client {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+}
+
+.nav-account__btn--admin {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+.nav-account__btn--admin.is-active,
+.nav-account__btn--admin:hover {
+    border-color: #0d9488;
+    color: #0f766e;
+}
+
+@media (min-width: 1120px) {
+    .nav-account {
+        flex-direction: row;
+        border-top: 0;
+        margin-top: 0;
+        padding: 0;
+        margin-inline-start: 8px;
+        padding-inline-start: 10px;
+        border-inline-start: 1px solid var(--border);
+    }
+
+    .nav-account__btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
 .nav-dropdown {
     position: relative;
 }

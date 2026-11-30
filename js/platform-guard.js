@@ -21,25 +21,9 @@
         });
     }
 
-    function hidePublicAdminEntry() {
-        if (document.body?.dataset?.allowAdminNav === '1') return;
-        document.querySelectorAll('.nav-admin-link, [data-nav-admin]').forEach((el) => {
-            el.remove();
-        });
-        document.querySelectorAll('a[href="/admin.html"]').forEach((el) => {
-            if (el.closest('.platform-body--admin')) return;
-            const text = (el.textContent || '').trim();
-            if (/أدمن|admin/i.test(text)) el.remove();
-        });
-    }
-
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            hardenExternalLinks();
-            hidePublicAdminEntry();
-        });
+        document.addEventListener('DOMContentLoaded', hardenExternalLinks);
     } else {
         hardenExternalLinks();
-        hidePublicAdminEntry();
     }
 })();

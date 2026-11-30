@@ -23,20 +23,36 @@ import { SESSION_IDLE_MS } from './shared/sessionIdle.js';
 /** Services ID في Apple Developer — يجب أن يطابق إعدادات Firebase > Apple */
 const APPLE_SERVICES_ID = 'sa.raddad.web';
 
-function setupTabs(root) {
+function activateTab(root, panelId) {
+    if (!root || !panelId) return;
     const tabs = root.querySelectorAll('[data-tab-target]');
     const panels = root.querySelectorAll('[data-tab-panel]');
+    tabs.forEach((item) => {
+        item.classList.toggle('is-active', item.getAttribute('data-tab-target') === panelId);
+    });
+    panels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.id === panelId);
+    });
+}
+
+function setupTabs(root) {
+    const tabs = root.querySelectorAll('[data-tab-target]');
     tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-            const id = tab.getAttribute('data-tab-target');
-            tabs.forEach((item) => {
-                item.classList.toggle('is-active', item === tab);
-            });
-            panels.forEach((panel) => {
-                panel.classList.toggle('is-active', panel.id === id);
-            });
+            activateTab(root, tab.getAttribute('data-tab-target'));
         });
     });
+    document.querySelectorAll('[data-tab-jump]').forEach((jump) => {
+        jump.addEventListener('click', () => {
+            const target = jump.getAttribute('data-tab-jump');
+            activateTab(root, target);
+        });
+    });
+    const params = new URLSearchParams(window.location.search);
+    const hash = String(window.location.hash || '').replace(/^#/, '');
+    if (params.get('tab') === 'register' || hash === 'register') {
+        activateTab(root, 'tab-register');
+    }
 }
 
 function redirectAfterLogin(email) {
@@ -154,7 +170,6 @@ async function boot() {
     const forgotForm = document.getElementById('forgot-form');
     const forgotToggle = document.querySelector('[data-forgot-toggle]');
     const forgotPanel = document.querySelector('[data-forgot-panel]');
-    const oauthPanel = document.querySelector('[data-oauth-panel]');
     const oauthMessage = document.querySelector('[data-oauth-message]');
 
     if (status && !new URLSearchParams(window.location.search).get('reason')) {
@@ -171,7 +186,7 @@ async function boot() {
     }
 
     function setOauthBusy(busy) {
-        oauthPanel?.querySelectorAll('[data-oauth]').forEach((btn) => {
+        document.querySelectorAll('[data-oauth]').forEach((btn) => {
             btn.disabled = busy;
             btn.setAttribute('aria-busy', busy ? 'true' : 'false');
         });
@@ -198,7 +213,7 @@ async function boot() {
         }
     });
 
-    oauthPanel?.querySelectorAll('[data-oauth]').forEach((button) => {
+    document.querySelectorAll('[data-oauth]').forEach((button) => {
         button.addEventListener('click', async () => {
             const kind = button.getAttribute('data-oauth');
             const provider =
@@ -210,7 +225,7 @@ async function boot() {
             setOauthBusy(true);
             try {
                 await withRequestTimeout(signInWithPopup(auth, provider), 90000);
-                showOauthMessage('تم تسجيل الدخول. جارٍ تحويلك…', 'success');
+                showOauthMessage('تم إنشاء الحساب / تسجيل الدخول. جارٍ تحويلك…', 'success');
             } catch (error) {
                 showOauthMessage(authErrorMessage(error), 'error');
             } finally {
@@ -331,7 +346,7 @@ async function boot() {
         }
     });
 
-    document.querySelectorAll('[data-tabs]').forEach(setupTabs);
+    document.querySelectorAll('[data-tabs]').forEach((root) => setupTabs(root));
 
     const idleNote = document.querySelector('[data-session-idle-note]');
     if (idleNote) {

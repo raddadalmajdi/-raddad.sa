@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/site.css?v=20261121">
-    <link rel="stylesheet" href="/css/platform.css">
+    <link rel="stylesheet" href="/css/platform.css?v=20261130oauth">
 </head>
 <body class="platform-body">
     <header class="site-nav">
@@ -60,26 +60,6 @@
                 <button class="tab-btn" type="button" data-tab-target="tab-register">إنشاء حساب</button>
             </div>
 
-            <div class="oauth-panel" data-oauth-panel>
-                <p class="oauth-panel__lead muted">دخول سريع عبر حسابك</p>
-                <div class="oauth-actions">
-                    <button type="button" class="btn-oauth btn-oauth--google" data-oauth="google" aria-label="تسجيل الدخول بـ Google">
-                        <span class="btn-oauth__icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 48 48" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.19 3.23l6.85-6.85C35.91 2.7 30.28 0 24 0 14.82 0 6.73 5.48 2.69 13.44l7.98 6.2C12.13 13.26 17.57 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.55c0-1.64-.15-3.22-.42-4.74H24v9h12.42c-.54 2.9-2.18 5.48-4.64 7.18l7.19 5.58C43.03 37.55 46.1 31.35 46.1 24.55z"/><path fill="#FBBC05" d="M10.67 28.09a14.5 14.5 0 0 1 0-8.18l-7.98-6.2A23.94 23.94 0 0 0 0 24c0 3.87.93 7.53 2.69 10.64l7.98-6.55z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.19-5.58c-2.01 1.35-4.59 2.15-8.71 2.15-6.43 0-11.87-3.76-13.66-8.96l-7.98 6.2C6.73 42.52 14.82 48 24 48z"/></svg>
-                        </span>
-                        <span>تسجيل الدخول بـ Google</span>
-                    </button>
-                    <button type="button" class="btn-oauth btn-oauth--apple" data-oauth="apple" aria-label="تسجيل الدخول بـ Apple">
-                        <span class="btn-oauth__icon" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05 1.87-3.51 1.82-1.46-.05-1.93-.86-3.61-.86-1.68 0-2.2.82-3.6.91-1.44.09-2.53-.98-3.52-1.96C1.2 16.16.04 12.36 1.38 8.83 2.08 7.05 3.72 5.7 5.62 5.65c1.43-.05 2.78.92 3.64.92.86 0 2.48-1.14 4.18-.97.71.03 2.71.29 3.99 2.16-3.33 2.04-2.79 6.18.54 7.52-.64 1.88-1.66 3.75-2.92 5.08zM12.03 5.5c-.07-2.5 1.97-4.57 4.4-4.77.19 2.35-2.11 4.25-4.4 4.77z"/></svg>
-                        </span>
-                        <span>تسجيل الدخول بـ Apple</span>
-                    </button>
-                </div>
-                <p class="oauth-panel__divider" aria-hidden="true"><span>أو بالبريد وكلمة المرور</span></p>
-                <p class="form-message oauth-panel__message" data-oauth-message hidden></p>
-            </div>
-
             <div class="tab-panel is-active" id="tab-login" data-tab-panel>
                 <form id="login-form" class="form-grid">
                     <div class="field"><label for="login-email">البريد الإلكتروني</label><input id="login-email" name="email" type="email" autocomplete="username" required></div>
@@ -98,9 +78,29 @@
                         <p class="form-message" hidden></p>
                     </form>
                 </div>
+                <p class="muted" style="margin-top:14px;font-size:0.88rem;">للتسجيل عبر Google أو Apple، انتقل إلى تبويب <button type="button" class="btn-link" data-tab-jump="tab-register">إنشاء حساب</button>.</p>
             </div>
 
             <div class="tab-panel" id="tab-register" data-tab-panel>
+                <div class="oauth-panel" data-oauth-panel>
+                    <p class="oauth-panel__lead muted">إنشاء حساب عبر حسابك في Google أو Apple</p>
+                    <div class="oauth-actions">
+                        <button type="button" class="btn-oauth btn-oauth--google" data-oauth="google" aria-label="إنشاء حساب بـ Google">
+                            <span class="btn-oauth__icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 48 48" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.19 3.23l6.85-6.85C35.91 2.7 30.28 0 24 0 14.82 0 6.73 5.48 2.69 13.44l7.98 6.2C12.13 13.26 17.57 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.55c0-1.64-.15-3.22-.42-4.74H24v9h12.42c-.54 2.9-2.18 5.48-4.64 7.18l7.19 5.58C43.03 37.55 46.1 31.35 46.1 24.55z"/><path fill="#FBBC05" d="M10.67 28.09a14.5 14.5 0 0 1 0-8.18l-7.98-6.2A23.94 23.94 0 0 0 0 24c0 3.87.93 7.53 2.69 10.64l7.98-6.55z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.19-5.58c-2.01 1.35-4.59 2.15-8.71 2.15-6.43 0-11.87-3.76-13.66-8.96l-7.98 6.2C6.73 42.52 14.82 48 24 48z"/></svg>
+                            </span>
+                            <span>إنشاء حساب بـ Google</span>
+                        </button>
+                        <button type="button" class="btn-oauth btn-oauth--apple" data-oauth="apple" aria-label="إنشاء حساب بـ Apple">
+                            <span class="btn-oauth__icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05 1.87-3.51 1.82-1.46-.05-1.93-.86-3.61-.86-1.68 0-2.2.82-3.6.91-1.44.09-2.53-.98-3.52-1.96C1.2 16.16.04 12.36 1.38 8.83 2.08 7.05 3.72 5.7 5.62 5.65c1.43-.05 2.78.92 3.64.92.86 0 2.48-1.14 4.18-.97.71.03 2.71.29 3.99 2.16-3.33 2.04-2.79 6.18.54 7.52-.64 1.88-1.66 3.75-2.92 5.08zM12.03 5.5c-.07-2.5 1.97-4.57 4.4-4.77.19 2.35-2.11 4.25-4.4 4.77z"/></svg>
+                            </span>
+                            <span>إنشاء حساب بـ Apple</span>
+                        </button>
+                    </div>
+                    <p class="oauth-panel__divider" aria-hidden="true"><span>أو بالبريد وكلمة المرور</span></p>
+                    <p class="form-message oauth-panel__message" data-oauth-message hidden></p>
+                </div>
                 <form id="register-form" class="form-grid">
                     <div class="field"><label for="reg-name">الاسم الكامل</label><input id="reg-name" name="name" autocomplete="name" required></div>
                     <div class="field"><label for="reg-email">البريد الإلكتروني</label><input id="reg-email" name="email" type="email" autocomplete="email" required></div>

@@ -177,6 +177,89 @@ input[type="password"] {
 }
 .form-message.success { background: #ecfdf5; color: #065f46; }
 .form-message.error { background: #fef2f2; color: #991b1b; }
+
+.oauth-panel {
+    margin: 18px 0 20px;
+    padding-bottom: 4px;
+}
+.oauth-panel__lead {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.oauth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.btn-oauth {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: #fff;
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.btn-oauth:hover:not(:disabled) {
+    border-color: #0d9488;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.14);
+}
+.btn-oauth:active:not(:disabled) {
+    transform: translateY(1px);
+}
+.btn-oauth:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+.btn-oauth--google {
+    border-color: #dadce0;
+}
+.btn-oauth--apple {
+    background: #111827;
+    color: #fff;
+    border-color: #111827;
+}
+.btn-oauth--apple:hover:not(:disabled) {
+    border-color: #0d9488;
+    background: #0f172a;
+}
+.btn-oauth__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+.oauth-panel__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+.oauth-panel__divider::before,
+.oauth-panel__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+}
+.oauth-panel__divider span {
+    white-space: nowrap;
+}
+.oauth-panel__message {
+    margin-top: 12px;
+}
 .form-message.info { background: #f0fdfa; color: #115e59; }
 
 .btn.is-loading {

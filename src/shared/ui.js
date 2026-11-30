@@ -14,6 +14,35 @@ export function showFormMessage(form, message, type) {
     box.hidden = false;
 }
 
+/** تعطيل زر الإرسال ومنع النقر المزدوج أثناء الطلب */
+export function setFormSubmitting(form, submitting, busyLabel = 'جاري…') {
+    const btn = form?.querySelector('button[type="submit"]');
+    if (!btn) return;
+    if (submitting) {
+        if (!btn.dataset.labelDefault) btn.dataset.labelDefault = btn.textContent || '';
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+        btn.textContent = busyLabel;
+        return;
+    }
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.textContent = btn.dataset.labelDefault || btn.textContent;
+}
+
+/** مهلة للطلبات: رسالة عربية عند تجاوز المدة */
+export async function withRequestTimeout(promise, ms = 10000) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('انتهت المهلة. حاول مرة أخرى.')), ms);
+    });
+    try {
+        return await Promise.race([promise, timeout]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 export function authErrorMessage(error) {
     const code = error && error.code ? error.code : '';
     const map = {
@@ -26,9 +55,14 @@ export function authErrorMessage(error) {
         'auth/invalid-login-credentials': 'البريد أو كلمة المرور غير صحيحة.',
         'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.',
         'auth/network-request-failed': 'تعذر الاتصال. تحقق من الإنترنت أو أعد المحاولة.',
-        'auth/operation-not-allowed': 'تسجيل الدخول بالبريد غير مفعّل في Firebase Console.',
         'auth/missing-email': 'أدخل البريد الإلكتروني.',
         'auth/unauthorized-domain': 'النطاق غير مسموح. أضف raddad.sa في Firebase > Authentication > Authorized domains.',
+        'auth/popup-closed-by-user': 'أُغلق نافذة تسجيل الدخول. أعد المحاولة.',
+        'auth/popup-blocked': 'المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة لهذا الموقع.',
+        'auth/cancelled-popup-request': 'جاري تسجيل الدخول بالفعل. انتظر ثم أعد المحاولة.',
+        'auth/account-exists-with-different-credential':
+            'يوجد حساب بنفس البريد بطريقة دخول أخرى. استخدم البريد وكلمة المرور أو نفس المزوّد السابق.',
+        'auth/operation-not-allowed': 'مزوّد تسجيل الدخول غير مفعّل في Firebase Console.',
         'auth/webkit-persistence-error':
             'Safari لم يحفظ الجلسة. عطّل التصفح الخاص أو اسمح بالتخزين للموقع ثم أعد المحاولة.',
     };

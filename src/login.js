@@ -1,15 +1,27 @@
 import {
     createUserWithEmailAndPassword,
+    GoogleAuthProvider,
+    OAuthProvider,
     onAuthStateChanged,
     sendPasswordResetEmail,
     signInWithEmailAndPassword,
+    signInWithPopup,
     updateProfile,
 } from 'firebase/auth';
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { initFirebase, isAdminEmail, prepareAuthPersistence } from './firebase/init.js';
 import { assertPasswordStrength, sanitizeEmail, sanitizePlainText } from './shared/inputSanitize.js';
-import { authErrorMessage, setFormSubmitting, showFormMessage, withRequestTimeout } from './shared/ui.js';
+import {
+    authErrorMessage,
+    firestoreErrorMessage,
+    setFormSubmitting,
+    showFormMessage,
+    withRequestTimeout,
+} from './shared/ui.js';
 import { SESSION_IDLE_MS } from './shared/sessionIdle.js';
+
+/** Services ID في Apple Developer — يجب أن يطابق إعدادات Firebase > Apple */
+const APPLE_SERVICES_ID = 'sa.raddad.web';
 
 function setupTabs(root) {
     const tabs = root.querySelectorAll('[data-tab-target]');
@@ -44,6 +56,78 @@ function showTimeoutNotice(status) {
     status.className = 'status-banner status-banner--warn';
 }
 
+function resolveUserEmail(user) {
+    const direct = String(user?.email || '').trim();
+    if (direct) return direct;
+    const fromProvider = (user?.providerData || []).map((p) => p.email).find(Boolean);
+    return String(fromProvider || '').trim();
+}
+
+function resolveUserDisplayName(user, email) {
+    const fromProfile = String(user?.displayName || '').trim();
+    if (fromProfile) return fromProfile;
+    const fromProvider = (user?.providerData || [])
+        .map((p) => p.displayName)
+        .find((name) => name && String(name).trim());
+    if (fromProvider) return String(fromProvider).trim();
+    const local = String(email || '').split('@')[0];
+    return local || 'عميل';
+}
+
+function sanitizePhotoUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    if (!/^https:\/\//i.test(trimmed)) return '';
+    return trimmed.slice(0, 500);
+}
+
+/**
+ * عند أول دخول (OAuth أو غيره): إنشاء مستند العميل. إن وُجد مسبقًا لا تغيير.
+ */
+async function ensureClientProfile(db, user) {
+    if (!user?.uid) return;
+
+    const emailRaw = resolveUserEmail(user);
+    if (!emailRaw) {
+        throw new Error('لم يُرجع المزوّد بريدًا إلكترونيًا. فعّل مشاركة البريد في Apple أو Google.');
+    }
+
+    const email = sanitizeEmail(emailRaw);
+    const ref = doc(db, 'clients', user.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()) return;
+
+    const name = sanitizePlainText(resolveUserDisplayName(user, email), 120);
+    const photoURL = sanitizePhotoUrl(user.photoURL);
+
+    await setDoc(ref, {
+        name,
+        email,
+        phone: '',
+        company: '',
+        photoURL,
+        createdAt: serverTimestamp(),
+    });
+}
+
+function buildGoogleProvider() {
+    const provider = new GoogleAuthProvider();
+    provider.addScope('profile');
+    provider.addScope('email');
+    provider.setCustomParameters({ prompt: 'select_account' });
+    return provider;
+}
+
+function buildAppleProvider() {
+    const provider = new OAuthProvider('apple.com');
+    provider.addScope('email');
+    provider.addScope('name');
+    provider.setCustomParameters({
+        locale: 'ar',
+    });
+    return provider;
+}
+
 async function boot() {
     const firebase = initFirebase();
     const status = document.querySelector('[data-config-status]');
@@ -70,12 +154,70 @@ async function boot() {
     const forgotForm = document.getElementById('forgot-form');
     const forgotToggle = document.querySelector('[data-forgot-toggle]');
     const forgotPanel = document.querySelector('[data-forgot-panel]');
+    const oauthPanel = document.querySelector('[data-oauth-panel]');
+    const oauthMessage = document.querySelector('[data-oauth-message]');
 
     if (status && !new URLSearchParams(window.location.search).get('reason')) {
         status.textContent =
             'سجّل الدخول أو أنشئ حسابًا للوصول إلى تذاكر الدعم. الجلسة تنتهي تلقائيًا بعد 10 دقائق بدون نشاط.';
         status.className = 'status-banner status-banner--ok';
     }
+
+    function showOauthMessage(message, type) {
+        if (!oauthMessage) return;
+        oauthMessage.textContent = message;
+        oauthMessage.className = 'form-message oauth-panel__message ' + (type || 'info');
+        oauthMessage.hidden = false;
+    }
+
+    function setOauthBusy(busy) {
+        oauthPanel?.querySelectorAll('[data-oauth]').forEach((btn) => {
+            btn.disabled = busy;
+            btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+        });
+    }
+
+    let handlingAuthRedirect = false;
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        if (handlingAuthRedirect) return;
+        handlingAuthRedirect = true;
+        try {
+            await withRequestTimeout(ensureClientProfile(db, user), 20000);
+            const email = resolveUserEmail(user);
+            redirectAfterLogin(email);
+        } catch (error) {
+            handlingAuthRedirect = false;
+            console.error('ensureClientProfile', error);
+            showOauthMessage(firestoreErrorMessage(error) || error.message, 'error');
+            if (status) {
+                status.textContent = firestoreErrorMessage(error) || error.message;
+                status.className = 'status-banner status-banner--warn';
+            }
+        }
+    });
+
+    oauthPanel?.querySelectorAll('[data-oauth]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const kind = button.getAttribute('data-oauth');
+            const provider =
+                kind === 'apple' ? buildAppleProvider() : kind === 'google' ? buildGoogleProvider() : null;
+            if (!provider) return;
+
+            showOauthMessage('', 'info');
+            if (oauthMessage) oauthMessage.hidden = true;
+            setOauthBusy(true);
+            try {
+                await withRequestTimeout(signInWithPopup(auth, provider), 90000);
+                showOauthMessage('تم تسجيل الدخول. جارٍ تحويلك…', 'success');
+            } catch (error) {
+                showOauthMessage(authErrorMessage(error), 'error');
+            } finally {
+                setOauthBusy(false);
+            }
+        });
+    });
 
     forgotToggle?.addEventListener('click', () => {
         if (!forgotPanel) return;
@@ -153,6 +295,7 @@ async function boot() {
                     email,
                     phone,
                     company,
+                    photoURL: '',
                     createdAt: serverTimestamp(),
                 })
             );
@@ -188,18 +331,13 @@ async function boot() {
         }
     });
 
-    onAuthStateChanged(auth, (user) => {
-        if (!user) return;
-        redirectAfterLogin(user.email);
-    });
-
     document.querySelectorAll('[data-tabs]').forEach(setupTabs);
 
-    // إعلام المستخدم بمدة الجلسة (للتوثيق في الواجهة)
     const idleNote = document.querySelector('[data-session-idle-note]');
     if (idleNote) {
         idleNote.textContent = `مدة الجلسة: ${SESSION_IDLE_MS / 60000} دقائق بدون نشاط ثم يُطلب الدخول مجددًا.`;
     }
+
 }
 
 boot().catch(console.error);

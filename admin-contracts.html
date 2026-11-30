@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>العقود | لوحة الأدمن · raddad.sa</title>
+    <meta name="theme-color" content="#042f2e">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="stylesheet" href="/css/site.css?v=20261121">
+    <link rel="stylesheet" href="/css/platform.css">
+    <link rel="stylesheet" href="/css/admin-cockpit.css">
+    <link rel="stylesheet" href="/css/admin-contracts.css?v=20261130">
+</head>
+<body class="platform-body platform-body--admin platform-body--admin-contracts" data-allow-admin-nav="1">
+
+    <header class="site-nav no-print">
+        <div class="site-nav__inner">
+            <a class="nav-brand" href="/"><img class="nav-logo" src="/assets/logo.png" alt="" width="40" height="42"><span>رّداد · العقود</span></a>
+            <nav class="nav-panel" id="main-nav" aria-label="التنقل">
+                <a href="/admin.html">لوحة الأدمن</a>
+                <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section class="ck-login-screen" data-admin-login>
+            <div class="ck-login-card">
+                <h1>صفحة العقود</h1>
+                <p class="ck-login-card__sub">أدمن فقط — طباعة وحفظ PDF</p>
+                <p class="status-banner status-banner--ok" data-config-status>جاري التحميل…</p>
+                <form id="admin-login-form" class="form-grid">
+                    <div class="field">
+                        <label for="admin-email">البريد</label>
+                        <input id="admin-email" name="email" type="email" value="raddadalmajdi@gmail.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="admin-password">كلمة المرور</label>
+                        <input id="admin-password" name="password" type="password" lang="en" minlength="6" required>
+                    </div>
+                    <button type="button" class="ck-login-btn" id="admin-login-btn">دخول</button>
+                    <p class="form-message" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <div class="contracts-wrap" data-contracts-workspace hidden>
+
+            <div class="contracts-toolbar no-print">
+                <h1 style="margin:0;font-size:1.35rem;">مولّد العقود</h1>
+                <div class="contracts-toolbar__actions">
+                    <a class="btn-secondary" href="/admin.html">← لوحة الأدمن</a>
+                    <button type="button" class="btn-primary" data-contract-print>طباعة / حفظ PDF</button>
+                    <button type="button" class="btn-logout" data-logout>خروج</button>
+                </div>
+            </div>
+
+            <p class="status-banner status-banner--ok no-print" data-config-status-work hidden style="margin-bottom:12px;"></p>
+
+            <nav class="contract-type-tabs no-print" data-contract-types aria-label="نوع العقد">
+                <button type="button" class="contract-type-tabs__btn is-active" data-contract-type="development" aria-pressed="true">عقد تطوير تطبيق (موقع + iOS + Android)</button>
+                <button type="button" class="contract-type-tabs__btn" data-contract-type="maintenance" aria-pressed="false">عقد صيانة ودعم فني</button>
+                <button type="button" class="contract-type-tabs__btn" data-contract-type="quotation" aria-pressed="false">عرض سعر</button>
+            </nav>
+
+            <form id="contract-fields-form" class="card contract-fields no-print">
+                <h2 style="margin-top:0;font-size:1.05rem;">بيانات العميل والعقد</h2>
+                <p class="muted" style="font-size:0.86rem;margin-bottom:14px;">تتحدث الحقول التالية في نص العقد فور الكتابة.</p>
+                <div class="contract-fields__grid">
+                    <div class="field"><label for="cf-clientName">اسم العميل</label><input id="cf-clientName" name="clientName" autocomplete="name"></div>
+                    <div class="field"><label for="cf-company">الشركة</label><input id="cf-company" name="clientCompany" autocomplete="organization"></div>
+                    <div class="field"><label for="cf-phone">الجوال</label><input id="cf-phone" name="clientPhone" type="tel" autocomplete="tel"></div>
+                    <div class="field"><label for="cf-price">السعر (مثال: 15,000 ر.س)</label><input id="cf-price" name="totalPrice"></div>
+                    <div class="field"><label for="cf-duration">مدة التنفيذ</label><input id="cf-duration" name="duration" placeholder="مثال: 12 أسبوعًا"></div>
+                    <div class="field"><label for="cf-number">رقم العقد</label><input id="cf-number" name="contractNumber"></div>
+                    <div class="field"><label for="cf-date">التاريخ</label><input id="cf-date" name="contractDate"></div>
+                </div>
+            </form>
+
+            <div class="contract-preview-card" data-contract-print-root>
+                <div class="contract-preview-card__label no-print">معاينة العقد (يُطبَع هذا القسم فقط)</div>
+                <div class="contract-preview" data-contract-preview aria-live="polite"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/firebase-config.js"></script>
+    <script type="module" src="/js/navAuth.bundle.js"></script>
+    <script type="module" src="/js/adminContracts.bundle.js"></script>
+</body>
+</html>

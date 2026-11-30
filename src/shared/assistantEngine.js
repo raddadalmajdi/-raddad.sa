@@ -1,7 +1,7 @@
 import { PAYMENT_PLANS } from './paymentPlans.js';
 
 const DEFAULT_BUSINESS = {
-    legalNameAr: 'رداد محمد مناطح الماجدي',
+    legalNameAr: 'رداد الماجدي',
     tradeNameEn: 'Raddad · raddad.sa',
     activityAr: 'تطوير برامج تطبيقات الجوال',
     email: 'raddad@raddad.sa',

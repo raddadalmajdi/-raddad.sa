@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 /** بيانات عامة للموقع (لا أسرار) — تُعرض للعملاء وميسر */
 const business = {
-    legalNameAr: 'رداد محمد مناطح الماجدي',
+    legalNameAr: 'رداد الماجدي',
     tradeNameEn: 'Raddad · raddad.sa',
     activityAr: 'تطوير برامج تطبيقات الجوال',
     email: 'raddad@raddad.sa',

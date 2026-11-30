@@ -1,6 +1,6 @@
 // Generated — public business contact (safe for git)
 window.siteBusiness = {
-    "legalNameAr": "رداد محمد مناطح الماجدي",
+    "legalNameAr": "رداد الماجدي",
     "tradeNameEn": "Raddad · raddad.sa",
     "activityAr": "تطوير برامج تطبيقات الجوال",
     "email": "raddad@raddad.sa",

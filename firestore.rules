@@ -6,9 +6,63 @@ service cloud.firestore {
         && request.auth.token.email in ['raddadalmajdi@gmail.com'];
     }
 
+    function isKnownPlanId(planId) {
+      return planId in [
+        'consultation', 'maintenance', 'deposit',
+        'beni_ghanem_basic', 'beni_ghanem_vip', 'beni_ghanem_invite',
+        'eysalk_monthly', 'quuq_ai_monthly',
+        'store_basic', 'store_growth', 'store_growth_monthly',
+        'store_menu_qr', 'store_full', 'store_full_monthly',
+        'payment_link'
+      ];
+    }
+
+  function planChargeMatches(planId, amount, currency) {
+      return
+        (planId == 'consultation' && currency == 'SAR' && amount == 50000)
+        || (planId == 'maintenance' && currency == 'SAR' && amount == 150000)
+        || (planId == 'eysalk_monthly' && currency == 'SAR' && amount == 29900)
+        || (planId == 'quuq_ai_monthly' && currency == 'SAR' && amount == 29900)
+        || (planId == 'store_basic' && currency == 'SAR' && amount == 149900)
+        || (planId == 'store_growth' && currency == 'SAR' && amount == 349900)
+        || (planId == 'store_growth_monthly' && currency == 'SAR' && amount == 24900)
+        || (planId == 'store_menu_qr' && currency == 'SAR' && amount == 29900)
+        || (planId == 'store_full' && currency == 'SAR' && amount == 799900)
+        || (planId == 'store_full_monthly' && currency == 'SAR' && amount == 39900)
+        || (planId == 'beni_ghanem_basic' && currency == 'KWD' && amount == 30000)
+        || (planId == 'beni_ghanem_invite' && currency == 'KWD' && amount == 30000)
+        || (planId == 'beni_ghanem_vip' && currency == 'KWD' && amount == 50000)
+        || (planId == 'deposit' && currency == 'SAR' && amount >= 500000 && amount <= 50000000);
+    }
+
+    function paymentLinkSnapshot(linkId) {
+      return get(/databases/$(database)/documents/paymentLinks/$(linkId)).data;
+    }
+
+    function paymentLinkChargeOk(linkId, amount) {
+      return linkId is string
+        && linkId.size() >= 8
+        && linkId.size() <= 64
+        && paymentLinkSnapshot(linkId).status == 'active'
+        && paymentLinkSnapshot(linkId).amountHalalas == amount;
+    }
+
     match /clients/{userId} {
       allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
-      allow write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'company', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('.*@.*\\..*')
+        && request.resource.data.email.size() <= 200;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'company', 'createdAt'])
+        && request.resource.data.email == resource.data.email;
+      allow delete: if false;
     }
 
     function isMonthTicketCounter(counterId) {
@@ -35,7 +89,11 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email is string
         && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 200
         && request.resource.data.body is string
+        && request.resource.data.body.size() >= 1
+        && request.resource.data.body.size() <= 5000
         && request.resource.data.priority in ['low', 'normal', 'high']
         && request.resource.data.status == 'open'
         && request.resource.data.publicId is string
@@ -49,11 +107,7 @@ service cloud.firestore {
       allow read: if request.auth != null
         && (resource.data.uid == request.auth.uid || isAdmin());
 
-      allow update: if isAdmin()
-        || (request.auth != null
-          && resource.data.uid == request.auth.uid
-          && request.resource.data.uid == resource.data.uid
-          && request.resource.data.email == resource.data.email);
+      allow update: if isAdmin();
 
       match /messages/{messageId} {
         function ticketDoc() {
@@ -84,36 +138,59 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
         && request.resource.data.gateway == 'moyasar'
         && request.resource.data.moyasarPaymentId is string
         && request.resource.data.moyasarPaymentId.size() > 8
-        && request.resource.data.planId in [
-          'consultation', 'maintenance', 'deposit',
-          'beni_ghanem_basic', 'beni_ghanem_vip', 'beni_ghanem_invite',
-          'eysalk_monthly', 'quuq_ai_monthly',
-          'payment_link'
-        ]
+        && request.resource.data.moyasarPaymentId.size() <= 80
+        && request.resource.data.moyasarPaymentId.matches('^[a-zA-Z0-9_-]+$')
+        && isKnownPlanId(request.resource.data.planId)
         && request.resource.data.amountHalalas is int
         && request.resource.data.chargeCurrency in ['SAR', 'KWD']
         && (
-          (request.resource.data.chargeCurrency == 'SAR'
-            && request.resource.data.amountHalalas >= 100
-            && request.resource.data.amountHalalas <= 50000000)
-          || (request.resource.data.chargeCurrency == 'KWD'
-            && request.resource.data.amountHalalas >= 1000
-            && request.resource.data.amountHalalas <= 500000000)
+          (request.resource.data.planId == 'payment_link'
+            && request.resource.data.chargeCurrency == 'SAR'
+            && request.resource.data.paymentLinkId is string
+            && paymentLinkChargeOk(
+              request.resource.data.paymentLinkId,
+              request.resource.data.amountHalalas))
+          || (request.resource.data.planId != 'payment_link'
+            && planChargeMatches(
+              request.resource.data.planId,
+              request.resource.data.amountHalalas,
+              request.resource.data.chargeCurrency))
         )
-        && request.resource.data.status == 'redirect_received';
+        && request.resource.data.status == 'redirect_received'
+        && (
+          (request.resource.data.planId != 'payment_link'
+            && request.resource.data.keys().hasOnly([
+              'uid', 'email', 'gateway', 'moyasarPaymentId', 'planId',
+              'amountHalalas', 'chargeCurrency', 'status', 'createdAt'
+            ]))
+          || (request.resource.data.planId == 'payment_link'
+            && request.resource.data.keys().hasOnly([
+              'uid', 'email', 'gateway', 'moyasarPaymentId', 'planId',
+              'amountHalalas', 'chargeCurrency', 'status', 'createdAt', 'paymentLinkId'
+            ]))
+        );
       allow update, delete: if isAdmin();
     }
 
     match /ideas/{ideaId} {
-      allow create: if request.resource.data.name is string
+      allow create: if request.resource.data.keys().hasOnly([
+        'name', 'email', 'phone', 'app_name', 'platform', 'budget',
+        'timeline', 'description', 'status', 'createdAt'
+      ])
+        && request.resource.data.status == 'new'
+        && request.resource.data.name is string
         && request.resource.data.email is string
         && request.resource.data.description is string
         && request.resource.data.name.size() > 1
+        && request.resource.data.name.size() <= 120
         && request.resource.data.email.matches('.*@.*\\..*')
-        && request.resource.data.description.size() > 10;
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.description.size() > 10
+        && request.resource.data.description.size() <= 8000;
 
       allow read: if isAdmin();
       allow update, delete: if isAdmin();
@@ -131,12 +208,7 @@ service cloud.firestore {
         && request.resource.data.amountHalalas <= 50000000
         && request.resource.data.status == 'active'
         && request.resource.data.createdBy is string;
-      allow update: if isAdmin()
-        || (resource.data.status == 'active'
-          && request.resource.data.status == 'paid'
-          && request.resource.data.moyasarPaymentId is string
-          && request.resource.data.moyasarPaymentId.size() >= 8
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paidAt', 'moyasarPaymentId']));
+      allow update: if isAdmin();
       allow delete: if isAdmin();
     }
   }

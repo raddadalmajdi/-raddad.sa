@@ -1,7 +1,7 @@
 import { addDoc, collection, getDocs, orderBy, query, serverTimestamp } from 'firebase/firestore';
 
 export async function recordMoyasarPayment(db, user, payload) {
-    const docRef = await addDoc(collection(db, 'payments'), {
+    const data = {
         uid: user.uid,
         email: user.email || '',
         gateway: 'moyasar',
@@ -11,7 +11,11 @@ export async function recordMoyasarPayment(db, user, payload) {
         chargeCurrency: payload.chargeCurrency === 'KWD' ? 'KWD' : 'SAR',
         status: 'redirect_received',
         createdAt: serverTimestamp(),
-    });
+    };
+    if (payload.paymentLinkId) {
+        data.paymentLinkId = String(payload.paymentLinkId).slice(0, 64);
+    }
+    const docRef = await addDoc(collection(db, 'payments'), data);
     return docRef.id;
 }
 

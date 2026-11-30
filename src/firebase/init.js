@@ -1,4 +1,5 @@
 import { initializeApp, getApps } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import {
     browserLocalPersistence,
     browserSessionPersistence,
@@ -8,6 +9,7 @@ import {
     setPersistence,
 } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore, initializeFirestore } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 import { isFirebaseConfigured, readFirebaseConfig } from './config.js';
 
 let cached = null;
@@ -71,10 +73,27 @@ export function initFirebase() {
         const app = existingApp || initializeApp(config);
         const db = existingApp ? getFirestore(app) : createFirestore(app);
         const auth = getAuth(app);
+        const functions = getFunctions(app, 'us-central1');
+
+        const recaptchaSiteKey = String(import.meta.env.VITE_RECAPTCHA_SITE_KEY || '').trim();
+        if (recaptchaSiteKey && typeof window !== 'undefined') {
+            try {
+                if (import.meta.env.DEV && typeof globalThis !== 'undefined') {
+                    globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+                }
+                initializeAppCheck(app, {
+                    provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+                    isTokenAutoRefreshEnabled: true,
+                });
+            } catch (appCheckError) {
+                console.warn('App Check init skipped', appCheckError);
+            }
+        }
 
     if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_USE_EMULATORS === 'true') {
         connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
         connectFirestoreEmulator(db, '127.0.0.1', 8080);
+        connectFunctionsEmulator(functions, '127.0.0.1', 5001);
     }
 
     if (typeof window !== 'undefined') {
@@ -84,7 +103,7 @@ export function initFirebase() {
         };
     }
 
-        cached = { app, auth, db, config };
+        cached = { app, auth, db, functions, config };
         return cached;
     } catch (error) {
         console.error('initFirebase', error);

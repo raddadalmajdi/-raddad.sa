@@ -4,46 +4,11 @@ import {
     formatChargeAmount,
     getPlan,
     getPlanCurrency,
-    resolvePlanChargeMinor,
 } from './shared/paymentPlans.js';
-import { fetchPaymentLinkPublic } from './shared/paymentLinks.js';
-import { recordMoyasarPayment } from './shared/payments.js';
+import { verifyMoyasarPaymentServer } from './shared/verifyPayment.js';
 import { escapeHtml } from './shared/ui.js';
 
 const MOYASAR_ID_RE = /^[a-zA-Z0-9_-]{9,80}$/;
-
-function expectedChargeMinor(planId, plan, amountParam, storedAmount) {
-    if (planId === 'payment_link') {
-        return Number(storedAmount) || 0;
-    }
-    if (!plan) return 0;
-    if (plan.customAmount) {
-        try {
-            const sar = Number(storedAmount) / 100;
-            return resolvePlanChargeMinor(plan, String(sar));
-        } catch {
-            return 0;
-        }
-    }
-    if (plan.currency === 'KWD') {
-        return plan.amountMinor;
-    }
-    return plan.amountHalalas;
-}
-
-async function chargeMatchesIntent(db, { planId, plan, amountMinor, chargeCurrency, linkId }) {
-    if (!Number.isFinite(amountMinor) || amountMinor <= 0) return false;
-    if (planId === 'payment_link') {
-        if (!linkId) return false;
-        const link = await fetchPaymentLinkPublic(db, linkId);
-        return Boolean(link && link.amountHalalas === amountMinor && chargeCurrency === 'SAR');
-    }
-    if (!plan) return false;
-    const expectedCurrency = getPlanCurrency(plan);
-    if (chargeCurrency !== expectedCurrency) return false;
-    const expected = expectedChargeMinor(planId, plan, null, amountMinor);
-    return expected === amountMinor;
-}
 
 function boot() {
     const params = new URLSearchParams(window.location.search);
@@ -59,6 +24,7 @@ function boot() {
 
     const statusEl = document.getElementById('pay-success-status');
     const detailEl = document.getElementById('pay-success-detail');
+    const verifyEl = document.getElementById('pay-success-verify');
 
     if (!paymentId) {
         if (statusEl) {
@@ -82,48 +48,61 @@ function boot() {
         detailEl.innerHTML = `
             <p><strong>رقم العملية:</strong> ${escapeHtml(paymentId)}</p>
             ${serviceLine}
-            ${amountMinor ? `<p><strong>المبلغ:</strong> ${escapeHtml(formatChargeAmount(amountMinor, displayCurrency))}</p>` : ''}
+            ${amountMinor ? `<p><strong>المبلغ (مرجع):</strong> ${escapeHtml(formatChargeAmount(amountMinor, displayCurrency))}</p>` : ''}
             ${
                 displayCurrency === 'KWD'
                     ? '<p class="muted">التسوية لحساب التاجر في ميسر تتم بالريال السعودي وفق سياسة ميسر للعملات.</p>'
                     : ''
             }
-            <p class="muted">شكراً — سنتواصل معك عند الحاجة.</p>`;
+            <p class="muted" id="pay-verify-hint">جارٍ التحقق الآمن من العملية عبر السيرفر…</p>`;
     }
 
     const firebase = initFirebase();
     if (!firebase) return;
 
-    const { auth, db } = firebase;
+    const { auth, app } = firebase;
 
     onAuthStateChanged(auth, async (user) => {
-        if (!user || !paymentId || !planId || !amountMinor) return;
-        const storageKey = `raddad_recorded_${paymentId}`;
-        if (sessionStorage.getItem(storageKey)) return;
+        if (!user || !paymentId) {
+            if (verifyEl) {
+                verifyEl.textContent = 'سجّل الدخول لربط الدفعة بحسابك وتسجيلها بأمان.';
+            }
+            return;
+        }
 
-        const ok = await chargeMatchesIntent(db, {
-            planId,
-            plan,
-            amountMinor,
-            chargeCurrency: displayCurrency,
-            linkId,
-        });
-        if (!ok) {
-            console.warn('recordMoyasarPayment: charge mismatch');
+        const storageKey = `raddad_recorded_${paymentId}`;
+        if (sessionStorage.getItem(storageKey)) {
+            const hint = document.getElementById('pay-verify-hint');
+            if (hint) hint.textContent = 'تم تسجيل العملية مسبقاً في حسابك.';
             return;
         }
 
         try {
-            await recordMoyasarPayment(db, user, {
-                moyasarPaymentId: paymentId,
-                planId,
-                amountHalalas: amountMinor,
-                chargeCurrency: displayCurrency,
-                paymentLinkId: planId === 'payment_link' ? linkId : undefined,
-            });
+            const result = await verifyMoyasarPaymentServer(app, paymentId);
             sessionStorage.setItem(storageKey, '1');
+            const hint = document.getElementById('pay-verify-hint');
+            if (hint) {
+                hint.textContent = result?.duplicate
+                    ? 'العملية مسجّلة مسبقاً — لا حاجة لإجراء آخر.'
+                    : 'تم التحقق من الدفع عبر ميسر وتسجيله في حسابك بأمان.';
+                hint.className = 'muted status-banner--ok';
+            }
         } catch (error) {
-            console.warn('recordMoyasarPayment', error);
+            console.warn('verifyMoyasarPaymentServer', error);
+            const hint = document.getElementById('pay-verify-hint');
+            const code = error?.code || '';
+            let msg =
+                'تعذر التحقق الآمن الآن. إن تم الخصم احفظ رقم العملية وتواصل معنا — الدفع يظهر في لوحة ميسر.';
+            if (code === 'functions/failed-precondition') {
+                msg =
+                    'التحقق من السيرفر قيد الإعداد (مفتاح ميسر السري). احفظ رقم العملية وسنسجّلها يدوياً.';
+            } else if (code === 'functions/unauthenticated') {
+                msg = 'سجّل الدخول ثم أعد فتح هذه الصفحة لربط الدفعة.';
+            }
+            if (hint) {
+                hint.textContent = msg;
+                hint.className = 'muted status-banner--warn';
+            }
         }
     });
 }

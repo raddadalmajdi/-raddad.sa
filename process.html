@@ -19,13 +19,24 @@
             <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
                 <a href="/">الرئيسية</a>
                 <a href="/services.html">الخدمات</a>
-                <a href="/services">خدمات المتاجر</a>
+                <a href="/store-services.html">خدمات المتاجر</a>
                 <a href="/pricing.html">الأسعار والدفع</a>
                 <a href="/work.html">الأعمال</a>
                 <a href="/process.html">آلية العمل</a>
                 <a href="/request.html">طلب فكرة</a>
                 <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
                 <a href="/admin.html" class="nav-admin-link" data-nav-admin>دخول الأدمن</a>
+                                <div class="nav-dropdown" data-nav-dropdown>
+                    <button type="button" class="nav-dropdown__toggle" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle>
+                        من نحن
+                    </button>
+                    <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
+                        <a href="/about.html#about-intro">نبذة عن رداد</a>
+                        <a href="/about.html#about-freelance">شهادة العمل الحر</a>
+                        <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
+                    </div>
+                </div>
+
                 <a href="/contact.html">تواصل</a>
             </nav>
         </div>
@@ -50,12 +61,7 @@
             <article class="faq-item"><h3>هل أحتاج حسابًا قبل إرسال الفكرة؟</h3><p>لا، يمكنك الإرسال مباشرة. الحساب مفيد لمتابعة التذاكر لاحقًا.</p></article>
         </div>
         <footer class="site-footer">
-            <div class="trust-bar" aria-label="شارات الثقة">
-                <div class="trust-bar__chip">
-                    <img src="/assets/badges/badge-ip.svg" alt="" width="28" height="28" loading="lazy">
-                    <span>منتجات مسجّلة · الهيئة السعودية للملكية الفكرية</span>
-                </div>
-                <div class="trust-bar__chip">
+            <div class="trust-bar__chip">
                     <img src="/assets/badges/badge-platform.svg" alt="" width="28" height="28" loading="lazy">
                     <span>منصة raddad.sa · حقوق موثّقة</span>
                 </div>
@@ -74,7 +80,7 @@
                 <a href="/terms.html">الشروط والأحكام</a>
                 <a href="/privacy.html">سياسة الخصوصية</a>
                 <a href="/refund.html">الاسترجاع والإلغاء</a>
-                <a href="/about.html">عن المنصة</a>
+                <a href="/about.html">من نحن</a>
             </nav>
             <div class="site-footer__meta">
                 <span>&copy; 2026 raddad.sa — جميع الحقوق محفوظة</span>

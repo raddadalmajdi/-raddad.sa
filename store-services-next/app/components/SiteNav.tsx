@@ -25,19 +25,34 @@ export function SiteNav() {
         </button>
         <nav className="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
           <a href="/">الرئيسية</a>
-          <a href="/services.html">الخدمات</a>
-          <a href="/services" aria-current="page">
-            خدمات المتاجر
+          <a href="/pricing.html">المنتجات</a>
+          <a href="/store-services.html" aria-current="page">
+            واتساب ذكي
           </a>
-          <a href="/pricing.html">الأسعار والدفع</a>
-          <a href="/work.html">الأعمال</a>
-          <a href="/process.html">آلية العمل</a>
-          <a href="/request.html">طلب فكرة</a>
+          <a href="/pay.html">الدفع</a>
+          <div className="nav-dropdown" data-nav-dropdown>
+            <button
+              type="button"
+              className="nav-dropdown__toggle"
+              aria-expanded="false"
+              aria-controls="nav-about-menu"
+              data-nav-about-toggle
+            >
+              من نحن
+            </button>
+            <div
+              className="nav-dropdown__menu"
+              id="nav-about-menu"
+              role="group"
+              aria-label="أقسام من نحن"
+            >
+              <a href="/about.html#about-intro">نبذة عن رداد</a>
+              <a href="/about.html#about-freelance">شهادة العمل الحر</a>
+              <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
+            </div>
+          </div>
           <a href="/login.html" data-nav-auth>
             تسجيل الدخول
-          </a>
-          <a href="/admin.html" className="nav-admin-link" data-nav-admin>
-            دخول الأدمن
           </a>
           <a href="/contact.html">تواصل</a>
         </nav>

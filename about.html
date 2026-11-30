@@ -3,39 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>التوثيق والاعتماد | raddad.sa</title>
-    <meta name="description" content="وثيقة عمل حر، مطور معتمد، ملكية فكرية، وتوثيق منصة raddad.sa.">
-    <link rel="stylesheet" href="/css/site.css?v=20261122">
+    <title>من نحن | raddad.sa</title>
+    <meta name="description" content="رداد الماجدي — مطور تطبيقات، منصة raddad.sa، وثيقة عمل حر، واعتماد مطور.">
+    <link rel="stylesheet" href="/css/site.css?v=20261130c">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-<body data-trust-page="1">
+<body data-trust-page="1" class="about-page">
     <header class="site-nav">
         <div class="site-nav__inner">
             <a class="nav-brand" href="/"><img class="nav-logo" src="/assets/logo.png" alt="" width="40" height="42"><span>رّداد · raddad.sa</span></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
             <nav class="nav-panel" id="main-nav" aria-label="التنقل الرئيسي">
                 <a href="/">الرئيسية</a>
+                <a href="/services.html">الخدمات</a>
+                <a href="/work.html">الأعمال</a>
                 <a href="/pricing.html">المنتجات</a>
                 <a href="/store-services.html">واتساب ذكي</a>
                 <a href="/pay.html">الدفع</a>
+                <div class="nav-dropdown is-active" data-nav-dropdown>
+                    <button type="button" class="nav-dropdown__toggle is-active" aria-expanded="false" aria-controls="nav-about-menu" data-nav-about-toggle>
+                        من نحن
+                    </button>
+                    <div class="nav-dropdown__menu" id="nav-about-menu" role="group" aria-label="أقسام من نحن">
+                        <a href="/about.html#about-intro">نبذة عن رداد</a>
+                        <a href="/about.html#about-freelance">شهادة العمل الحر</a>
+                        <a href="/about.html#about-badges">صور التوثيق والاعتماد</a>
+                    </div>
+                </div>
                 <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
                 <a href="/contact.html">تواصل</a>
             </nav>
         </div>
     </header>
-    <main class="container page">
-        <h1>التوثيق والاعتماد</h1>
-        <p class="lead">هوية raddad.sa، وثيقة العمل الحر، واعتماد المطور — للمراجعة والامتثال.</p>
+    <main class="container page about-main">
+        <header class="about-page__head">
+            <p class="badge badge--trusted"><span class="badge-dot" aria-hidden="true"></span>رائد موثوق · Trusted Raed</p>
+            <h1>من نحن</h1>
+            <p class="lead">مطور تطبيقات ومنصة رقمية واحدة — من الفكرة إلى النشر، مع توثيق واعتماد واضحين.</p>
+        </header>
 
-        <div class="dev-hero-trust-block" id="hero-dev-trust" style="margin-bottom: 20px;">
-            <p class="activity-badge dev-hero-fl">
+        <section class="about-section" id="about-intro" aria-labelledby="about-intro-heading">
+            <h2 id="about-intro-heading" class="home-block__title">نبذة عن رداد</h2>
+            <div class="about-intro__grid">
+                <div>
+                    <p class="about-intro__en" lang="en" dir="ltr">RADDAD ALMAJDI</p>
+                    <p><strong data-legal-name>رداد الماجدي</strong> — تطوير تطبيقات iOS و Android ومنصات ويب متصلة بقواعد بيانات سحابية.</p>
+                    <p class="muted">أحوّل فكرتك إلى تطبيق جاهز للنشر: تصميم، برمجة، متاجر التطبيقات، ودعم مستمر عبر بوابة عملاء منظمة.</p>
+                    <ul class="about-features-list">
+                        <li>مشاريع مخصصة من <a href="/request.html">طلب فكرة</a> حتى الإطلاق</li>
+                        <li>منتجات جاهزة مثل <a href="/store-services.html">واتساب ذكي</a> للتشغيل السريع</li>
+                        <li>دفع واشتراكات عبر <a href="/pay.html">بوابة ميسّر</a> وخطط واضحة</li>
+                        <li>معرض أعمال ومراحل عمل شفافة في <a href="/work.html">الأعمال</a> و<a href="/process.html">آلية العمل</a></li>
+                    </ul>
+                </div>
+                <div class="about-intro__logo" aria-hidden="true">
+                    <img src="/assets/logo-hero.png" alt="" width="200" height="215" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about-platform" aria-labelledby="about-platform-heading">
+            <h2 id="about-platform-heading" class="home-block__title">منصة raddad.sa</h2>
+            <p class="muted about-section__lead">واجهة واحدة للعملاء والإدارة — ليست مجرد صفحة تعريف، بل مسار عمل كامل.</p>
+            <ul class="trust-grid about-platform-grid">
+                <li class="trust-card">
+                    <h3>تطوير مخصص</h3>
+                    <p>تطبيقات جوال ولوحات تحكم — Firebase، دفع، وإشعارات حسب احتياجك.</p>
+                </li>
+                <li class="trust-card">
+                    <h3>بوابة العميل</h3>
+                    <p>متابعة الطلبات والتذاكر بعد تسجيل الدخول — شفافية دون اعتماد على رسائل متفرقة.</p>
+                </li>
+                <li class="trust-card">
+                    <h3>منتجات اشتراك</h3>
+                    <p>واتساب ذكي، أتمتة، ومنيو QR — أسعار على <a href="/pricing.html">صفحة المنتجات</a>.</p>
+                </li>
+                <li class="trust-card">
+                    <h3>امتثال وشفافية</h3>
+                    <p>شروط، خصوصية، واسترجاع منشورة — هوية منصة موثقة أدناه.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section about-docs" id="about-freelance" aria-labelledby="about-freelance-heading">
+            <h2 id="about-freelance-heading" class="home-block__title">شهادة العمل الحر</h2>
+            <p class="activity-badge dev-hero-fl" style="margin-bottom:14px">
                 <img class="freelance-logo freelance-logo--chip" src="/assets/freelance-work-logo.png" srcset="/assets/freelance-work-logo@2x.png 2x" alt="" width="161" height="71" loading="lazy">
                 <span>وثيقة عمل حر · <span class="verify-code">FL-629703910</span></span>
             </p>
-            <img class="developer-trust-official-img" src="/public/images/developer-badges-final.png" alt="مطور معتمد في آبل - جوجل بلاي - هواوي" width="1024" height="658" loading="lazy">
-        </div>
+            <figure class="home-trusted__figure about-cert-figure">
+                <img
+                    class="home-trusted__cert"
+                    src="/assets/freelance-certificate-trusted-raed.jpg"
+                    alt="شهادة رائد موثوق — رداد الماجدي — رمز FL-629703910"
+                    width="535"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <figcaption class="home-trusted__caption">
+                    <strong>رداد الماجدي</strong>
+                    <span class="muted">تطوير برامج تطبيقات الجوال</span>
+                    <span>رمز التوثيق <span class="verify-code">FL-629703910</span></span>
+                </figcaption>
+            </figure>
+        </section>
 
-        <section class="trust-section" aria-labelledby="trust-heading">
+        <section class="about-section about-docs" id="about-badges" aria-labelledby="about-badges-heading">
+            <h2 id="about-badges-heading" class="home-block__title">صور التوثيق والاعتماد</h2>
+            <p class="muted about-section__lead">اعتماد مطور في متاجر التطبيقات، إلى جانب توثيق المنصة والملكية الفكرية.</p>
+            <div class="dev-hero-trust-block" id="hero-dev-trust">
+                <img class="developer-trust-official-img" src="/public/images/developer-badges-final.png" alt="مطور معتمد في آبل وجوجل بلاي وهواوي" width="1024" height="658" loading="lazy">
+            </div>
+        </section>
+
+        <section class="about-section trust-section" id="about-trust" aria-labelledby="trust-heading">
             <header class="trust-section__head">
                 <h2 id="trust-heading">توثيق وامتثال</h2>
                 <p class="trust-section__lead">وثيقة عمل حر سارية، وحماية للملكية الفكرية والنطاق وفق الأنظمة في المملكة.</p>
@@ -61,7 +143,7 @@
                     <p><strong data-legal-name>رداد الماجدي</strong> · نشاط: تطوير تطبيقات الجوال · حفر الباطن · <a href="mailto:raddad@raddad.sa">raddad@raddad.sa</a></p>
                 </li>
             </ul>
-            <p class="trust-note">للاستفسار عن التوثيق: <a href="mailto:raddad@raddad.sa">raddad@raddad.sa</a></p>
+            <p class="trust-note">للاستفسار: <a href="mailto:raddad@raddad.sa">raddad@raddad.sa</a> · <a href="tel:+966533160799">0533160799</a></p>
         </section>
 
         <footer class="site-footer site-footer--compact">
@@ -70,7 +152,7 @@
                 <a href="/pricing.html">المنتجات</a>
                 <a href="/terms.html">الشروط</a>
                 <a href="/privacy.html">الخصوصية</a>
-                <a href="/about.html" aria-current="page">التوثيق والاعتماد</a>
+                <a href="/about.html" aria-current="page">من نحن</a>
             </nav>
             <div class="site-footer__meta">
                 <span>&copy; 2026 raddad.sa</span>
@@ -78,7 +160,9 @@
         </footer>
     </main>
     <script src="/js/site-business.js"></script>
+    <script src="/js/site-business-boot.js" defer></script>
     <script src="/js/developer-trust-boot.js?v=20261122" defer></script>
+    <script type="module" src="/js/navAuth.bundle.js"></script>
     <script src="/js/nav.js" defer></script>
 </body>
 </html>

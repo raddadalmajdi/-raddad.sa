@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteNav } from './components/SiteNav';
@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     ],
     apple: '/assets/apple-touch-icon.png',
   },
+};
+
+export const viewport: Viewport = {
   themeColor: '#f0fdfa',
 };
 
@@ -32,7 +35,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
-        <link rel="stylesheet" href="/css/site.css?v=20261121" />
+        <link rel="stylesheet" href="/css/site.css?v=20261130c" />
         <link rel="stylesheet" href="/css/store-services.css" />
       </head>
       <body className="store-services-page">
@@ -46,7 +49,6 @@ export default function RootLayout({
         <Script src="/js/assistant-boot.js" strategy="lazyOnload" />
         <Script src="/js/navAuth.bundle.js" strategy="afterInteractive" type="module" />
         <Script src="/js/nav.js" strategy="lazyOnload" />
-        <Script src="/js/developer-trust-boot.js?v=20261121" strategy="lazyOnload" />
       </body>
     </html>
   );

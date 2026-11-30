@@ -1,8 +1,10 @@
 import { addDoc, collection, getDocs, serverTimestamp } from 'firebase/firestore';
+import { sanitizeIdeaPayload } from './inputSanitize.js';
 
 export async function createIdea(db, payload) {
+    const safe = sanitizeIdeaPayload(payload);
     await addDoc(collection(db, 'ideas'), {
-        ...payload,
+        ...safe,
         status: 'new',
         createdAt: serverTimestamp(),
     });

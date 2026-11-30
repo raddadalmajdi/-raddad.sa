@@ -10,6 +10,7 @@ import {
     updateDoc,
     where,
 } from 'firebase/firestore';
+import { sanitizePlainText, sanitizeTicketFields } from './inputSanitize.js';
 import { formatTicketPublicId, getTicketPeriod } from './ticketPublicId.js';
 
 async function resolveUserEmail(user) {
@@ -27,6 +28,7 @@ async function resolveUserEmail(user) {
 }
 
 export async function createTicket(db, user, payload) {
+    const safe = sanitizeTicketFields(payload);
     const period = getTicketPeriod();
     const email = await resolveUserEmail(user);
     if (!email) {
@@ -50,9 +52,9 @@ export async function createTicket(db, user, payload) {
         transaction.set(ticketRef, {
             uid: user.uid,
             email,
-            title: payload.title,
-            body: payload.body,
-            priority: payload.priority,
+            title: safe.title,
+            body: safe.body,
+            priority: safe.priority,
             status: 'open',
             publicId: id,
             ticketPeriod: period,
@@ -66,7 +68,7 @@ export async function createTicket(db, user, payload) {
 
     try {
         await addDoc(collection(db, 'tickets', ticketRef.id, 'messages'), {
-            text: payload.body,
+            text: safe.body,
             authorRole: 'client',
             authorUid: user.uid,
             authorEmail: email,
@@ -106,7 +108,7 @@ export async function fetchTicketMessages(db, ticketId) {
 }
 
 export async function addTicketMessage(db, ticketId, user, text, authorRole) {
-    const trimmed = String(text || '').trim();
+    const trimmed = sanitizePlainText(text, 5000);
     if (!trimmed) {
         throw new Error('اكتب نص الرد قبل الإرسال.');
     }

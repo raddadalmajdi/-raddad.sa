@@ -1,6 +1,7 @@
 import { initFirebase, isFirebaseConfigured } from './firebase/init.js';
 import { createIdea } from './shared/ideas.js';
-import { showFormMessage } from './shared/ui.js';
+import { isHoneypotTripped, sanitizeIdeaPayload } from './shared/inputSanitize.js';
+import { setFormSubmitting, showFormMessage } from './shared/ui.js';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/raddad@raddad.sa';
 
@@ -37,25 +38,46 @@ function setupIdeaForm(firebase) {
     const form = document.getElementById('idea-form');
     if (!form) return;
 
+    const openedAt = Date.now();
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
-        const payload = {
-            name: String(data.get('name') || '').trim(),
-            email: String(data.get('email') || '').trim(),
-            phone: String(data.get('phone') || '').trim(),
-            app_name: String(data.get('app_name') || '').trim(),
-            platform: String(data.get('platform') || '').trim(),
-            budget: String(data.get('budget') || '').trim(),
-            timeline: String(data.get('timeline') || '').trim(),
-            description: String(data.get('description') || '').trim(),
-        };
 
-        if (!payload.name || !payload.email || !payload.description) {
+        if (isHoneypotTripped(data.get('_hp_website'))) {
+            showFormMessage(form, 'تم إرسال الطلب.', 'success');
+            form.reset();
+            return;
+        }
+
+        if (Date.now() - openedAt < 2500) {
+            showFormMessage(form, 'انتظر لحظة ثم أعد الإرسال.', 'error');
+            return;
+        }
+
+        let payload;
+        try {
+            payload = sanitizeIdeaPayload({
+                name: data.get('name'),
+                email: data.get('email'),
+                phone: data.get('phone'),
+                app_name: data.get('app_name'),
+                platform: data.get('platform'),
+                budget: data.get('budget'),
+                timeline: data.get('timeline'),
+                description: data.get('description'),
+            });
+        } catch (error) {
+            showFormMessage(form, error.message || 'تحقق من الحقول.', 'error');
+            return;
+        }
+
+        if (!payload.name || !payload.description) {
             showFormMessage(form, 'يرجى تعبئة الحقول الأساسية.', 'error');
             return;
         }
 
+        setFormSubmitting(form, true);
         try {
             if (firebase?.db) {
                 await createIdea(firebase.db, payload);
@@ -69,6 +91,8 @@ function setupIdeaForm(firebase) {
             form.reset();
         } catch (error) {
             showFormMessage(form, error.message || 'حدث خطأ غير متوقع.', 'error');
+        } finally {
+            setFormSubmitting(form, false);
         }
     });
 }

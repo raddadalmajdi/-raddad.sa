@@ -17,17 +17,6 @@ function updateNavAuthLink(user) {
         link.textContent = 'حسابي';
     }
 
-    const adminLink = document.querySelector('[data-nav-admin]');
-    if (!adminLink) return;
-    if (user && isAdminEmail(user.email)) {
-        adminLink.href = '/admin.html';
-        adminLink.textContent = 'لوحة الأدمن';
-        adminLink.setAttribute('aria-current', 'page');
-    } else {
-        adminLink.href = '/admin.html';
-        adminLink.textContent = 'دخول الأدمن';
-        adminLink.removeAttribute('aria-current');
-    }
 }
 
 function boot() {

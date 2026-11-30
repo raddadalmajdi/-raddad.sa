@@ -163,7 +163,11 @@ service cloud.firestore {
         && request.resource.data.email.matches('.*@.*\\..*')
         && request.resource.data.email.size() <= 200
         && request.resource.data.description.size() > 10
-        && request.resource.data.description.size() <= 8000;
+        && request.resource.data.description.size() <= 8000
+        && (!('phone' in request.resource.data) || request.resource.data.phone.size() <= 24)
+        && (!('app_name' in request.resource.data) || request.resource.data.app_name.size() <= 120)
+        && (!('budget' in request.resource.data) || request.resource.data.budget.size() <= 80)
+        && (!('timeline' in request.resource.data) || request.resource.data.timeline.size() <= 80);
 
       allow read: if isAdmin();
       allow update, delete: if isAdmin();

@@ -7,7 +7,8 @@ import {
 } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { initFirebase, isAdminEmail, prepareAuthPersistence } from './firebase/init.js';
-import { authErrorMessage, showFormMessage } from './shared/ui.js';
+import { assertPasswordStrength, sanitizeEmail, sanitizePlainText } from './shared/inputSanitize.js';
+import { authErrorMessage, setFormSubmitting, showFormMessage, withRequestTimeout } from './shared/ui.js';
 import { SESSION_IDLE_MS } from './shared/sessionIdle.js';
 
 function setupTabs(root) {
@@ -91,8 +92,9 @@ async function boot() {
             showFormMessage(forgotForm, 'أدخل بريدك الإلكتروني.', 'error');
             return;
         }
+        setFormSubmitting(forgotForm, true);
         try {
-            await sendPasswordResetEmail(auth, email);
+            await withRequestTimeout(sendPasswordResetEmail(auth, email));
             showFormMessage(
                 forgotForm,
                 'أُرسل رابط إعادة تعيين كلمة المرور إلى بريدك. راجع البريد الوارد أو الرسائل غير المرغوبة.',
@@ -100,19 +102,32 @@ async function boot() {
             );
         } catch (error) {
             showFormMessage(forgotForm, authErrorMessage(error), 'error');
+        } finally {
+            setFormSubmitting(forgotForm, false);
         }
     });
 
     registerForm?.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(registerForm);
-        const name = String(data.get('name') || '').trim();
-        const email = String(data.get('email') || '').trim();
-        const phone = String(data.get('phone') || '').trim();
-        const company = String(data.get('company') || '').trim();
+        let name;
+        let email;
+        let phone;
+        let company;
         const password = String(data.get('password') || '');
 
-        if (!name || !email || !phone || !password) {
+        try {
+            name = sanitizePlainText(data.get('name'), 120);
+            email = sanitizeEmail(data.get('email'));
+            phone = sanitizePlainText(data.get('phone'), 24);
+            company = sanitizePlainText(data.get('company'), 120);
+            assertPasswordStrength(password);
+        } catch (error) {
+            showFormMessage(registerForm, error.message || 'تحقق من الحقول.', 'error');
+            return;
+        }
+
+        if (!name || !phone) {
             showFormMessage(registerForm, 'يرجى تعبئة الحقول المطلوبة.', 'error');
             return;
         }
@@ -126,20 +141,27 @@ async function boot() {
             return;
         }
 
+        setFormSubmitting(registerForm, true);
         try {
-            const cred = await createUserWithEmailAndPassword(auth, email, password);
-            await updateProfile(cred.user, { displayName: name });
-            await setDoc(doc(db, 'clients', cred.user.uid), {
-                name,
-                email,
-                phone,
-                company,
-                createdAt: serverTimestamp(),
-            });
+            const cred = await withRequestTimeout(
+                createUserWithEmailAndPassword(auth, email, password)
+            );
+            await withRequestTimeout(updateProfile(cred.user, { displayName: name }));
+            await withRequestTimeout(
+                setDoc(doc(db, 'clients', cred.user.uid), {
+                    name,
+                    email,
+                    phone,
+                    company,
+                    createdAt: serverTimestamp(),
+                })
+            );
             showFormMessage(registerForm, 'تم إنشاء الحساب بنجاح. جارٍ تحويلك...', 'success');
             redirectAfterLogin(email);
         } catch (error) {
             showFormMessage(registerForm, authErrorMessage(error), 'error');
+        } finally {
+            setFormSubmitting(registerForm, false);
         }
     });
 
@@ -154,12 +176,15 @@ async function boot() {
             return;
         }
 
+        setFormSubmitting(loginForm, true);
         try {
-            await signInWithEmailAndPassword(auth, email, password);
+            await withRequestTimeout(signInWithEmailAndPassword(auth, email, password));
             showFormMessage(loginForm, 'تم تسجيل الدخول. جارٍ تحويلك...', 'success');
             redirectAfterLogin(email);
         } catch (error) {
             showFormMessage(loginForm, authErrorMessage(error), 'error');
+        } finally {
+            setFormSubmitting(loginForm, false);
         }
     });
 

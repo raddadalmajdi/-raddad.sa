@@ -93,6 +93,45 @@
       gap: 8px;
       flex-shrink: 0;
     }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .lang-toggle button.active {
+      background: var(--yellow);
+      color: #000;
+      font-weight: 700;
+    }
+    html[dir="ltr"] .drawer {
+      left: auto;
+      right: 0;
+      border-left: none;
+      border-right: 1px solid var(--border);
+      transform: translateX(100%);
+    }
+    html[dir="ltr"] .drawer.open { transform: translateX(0); }
+    html[dir="ltr"] .drawer a,
+    html[dir="ltr"] .drawer button.link { text-align: left; }
+    html[dir="ltr"] .drawer .close-drawer { text-align: right; }
+    html[dir="ltr"] .badge { left: auto; right: 4px; }
   .icon-btn {
       width: 44px;
       height: 44px;
@@ -453,11 +492,15 @@
             <div class="logo-diamond"><span class="logo-phone">📱</span></div>
           </div>
           <div class="brand-text">
-            <h1>شركة تريند الجهراء</h1>
-            <p class="sub">بيع • شراء • تثمين للهواتف | TREND AL JAHARA</p>
+            <h1 data-i18n="brandTitle">شركة تريند الجهراء</h1>
+            <p class="sub" data-i18n="brandSub">بيع • شراء • تثمين للهواتف | TREND AL JAHARA</p>
           </div>
         </div>
         <div class="header-actions">
+          <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
+            <button type="button" id="lang-ar" class="active" data-lang="ar">عربي</button>
+            <button type="button" id="lang-en" data-lang="en">English</button>
+          </div>
           <button type="button" class="icon-btn" id="btn-cart" aria-label="السلة">
             🛒
             <span class="badge" id="cart-badge">0</span>
@@ -470,16 +513,16 @@
         |
         <a href="tel:+96555247654">55247654</a>
         —
-        <a href="https://wa.me/96555915581" target="_blank" rel="noopener">واتساب</a>
+        <a href="https://wa.me/96555915581" target="_blank" rel="noopener" data-i18n="whatsapp">واتساب</a>
       </div>
-      <p class="address-line">الجهراء، خلف جمعية الجهراء التعاونية (الجديد) - سوق خان الخليلي</p>
+      <p class="address-line" data-i18n="address">الجهراء، خلف جمعية الجهراء التعاونية (الجديد) - سوق خان الخليلي</p>
     </header>
 
     <div class="search-block">
-      <input type="search" class="search-input" id="search" placeholder="ابحث عن هاتف، اكسسوار، كفر..." autocomplete="off" />
+      <input type="search" class="search-input" id="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن هاتف، اكسسوار، كفر..." autocomplete="off" />
       <div class="status-row">
         <span class="dot-green" aria-hidden="true"></span>
-        <span>المحل مفتوح الآن</span>
+        <span data-i18n="openNow">المحل مفتوح الآن</span>
         <span>•</span>
         <span id="live-clock">--:--:--</span>
       </div>
@@ -487,147 +530,147 @@
 
     <div class="cats-wrap">
       <div class="cats" id="cats">
-        <button type="button" class="cat-pill active" data-cat="home">الرئيسية</button>
-        <button type="button" class="cat-pill" data-cat="new">جديد</button>
-        <button type="button" class="cat-pill" data-cat="used">مستعمل</button>
-        <button type="button" class="cat-pill" data-cat="acc">اكسسوارات</button>
-        <button type="button" class="cat-pill" data-cat="covers">كفرات</button>
-        <button type="button" class="cat-pill" data-cat="repair">صيانة</button>
-        <button type="button" class="cat-pill" data-cat="trade">ثمّن جهازك</button>
-        <button type="button" class="cat-pill" data-cat="orders">طلباتي</button>
-        <button type="button" class="cat-pill" data-cat="admin">لوحة المحل</button>
+        <button type="button" class="cat-pill active" data-cat="home" data-i18n="catHome">الرئيسية</button>
+        <button type="button" class="cat-pill" data-cat="new" data-i18n="catNew">جديد</button>
+        <button type="button" class="cat-pill" data-cat="used" data-i18n="catUsed">مستعمل</button>
+        <button type="button" class="cat-pill" data-cat="acc" data-i18n="catAcc">اكسسوارات</button>
+        <button type="button" class="cat-pill" data-cat="covers" data-i18n="catCovers">كفرات</button>
+        <button type="button" class="cat-pill" data-cat="repair" data-i18n="catRepair">صيانة</button>
+        <button type="button" class="cat-pill" data-cat="trade" data-i18n="catTrade">ثمّن جهازك</button>
+        <button type="button" class="cat-pill" data-cat="orders" data-i18n="catOrders">طلباتي</button>
+        <button type="button" class="cat-pill" data-cat="admin" data-i18n="catAdmin">لوحة المحل</button>
       </div>
     </div>
 
     <main id="main-content">
       <section class="hero" id="view-home" data-section="home">
-        <h2>كل أقسام المحل في تطبيق واحد</h2>
+        <h2 data-i18n="heroTitle">كل أقسام المحل في تطبيق واحد</h2>
         <div class="hero-btns">
-          <button type="button" class="btn btn-yellow" id="go-new">ابدأ من الجديد</button>
-          <button type="button" class="btn btn-white" id="go-repair">احسب صيانة</button>
+          <button type="button" class="btn btn-yellow" id="go-new" data-i18n="heroNew">ابدأ من الجديد</button>
+          <button type="button" class="btn btn-white" id="go-repair" data-i18n="heroRepair">احسب صيانة</button>
         </div>
       </section>
 
       <section class="section-box" id="sec-new" data-section="new">
-        <h3>📱 هواتف جديدة</h3>
+        <h3 data-i18n="secNew">📱 هواتف جديدة</h3>
         <div class="cards" id="grid-new"></div>
       </section>
 
       <section class="section-box" id="sec-used" data-section="used">
-        <h3>♻️ هواتف مستعملة</h3>
+        <h3 data-i18n="secUsed">♻️ هواتف مستعملة</h3>
         <div class="cards" id="grid-used"></div>
       </section>
 
       <section class="section-box" id="sec-acc" data-section="acc">
-        <h3>🔌 اكسسوارات</h3>
+        <h3 data-i18n="secAcc">🔌 اكسسوارات</h3>
         <div class="cards" id="grid-acc"></div>
       </section>
 
       <section class="section-box" id="sec-covers" data-section="covers">
-        <h3>🛡️ كفرات</h3>
+        <h3 data-i18n="secCovers">🛡️ كفرات</h3>
         <div class="cover-demo">
           <div class="cover-big" id="cover-preview" style="background:#000"></div>
-          <p class="meta" style="text-align:center;margin-bottom:10px;color:var(--muted);font-size:12px">اختر لون الكفر</p>
+          <p class="meta" id="cover-color-hint" style="text-align:center;margin-bottom:10px;color:var(--muted);font-size:12px" data-i18n="coverPickColor">اختر لون الكفر</p>
           <div class="color-dots" id="color-dots"></div>
         </div>
         <div class="cards" id="grid-covers"></div>
       </section>
 
       <section class="section-box" id="sec-repair" data-section="repair">
-        <h3>🔧 الصيانة</h3>
+        <h3 data-i18n="secRepair">🔧 الصيانة</h3>
         <div class="form-grid">
-          <label>نوع العطل</label>
+          <label data-i18n="repairFaultLabel">نوع العطل</label>
           <select id="repair-type">
-            <option value="50">استبدال شاشة</option>
-            <option value="25">بطارية</option>
-            <option value="15">منفذ شحن</option>
-            <option value="35">كاميرا</option>
-            <option value="10">تنظيف وماء</option>
+            <option value="50" data-i18n-opt="repairScreen">استبدال شاشة</option>
+            <option value="25" data-i18n-opt="repairBattery">بطارية</option>
+            <option value="15" data-i18n-opt="repairPort">منفذ شحن</option>
+            <option value="35" data-i18n-opt="repairCamera">كاميرا</option>
+            <option value="10" data-i18n-opt="repairClean">تنظيف وماء</option>
           </select>
-          <label>طراز الجهاز</label>
-          <input type="text" id="repair-model" placeholder="مثال: iPhone 13" />
-          <button type="button" class="btn btn-yellow" id="calc-repair">احسب السعر التقريبي</button>
-          <div class="result-box" id="repair-result">اضغط احسب لمعرفة السعر بالدينار الكويتي.</div>
-          <label>تتبع الصيانة برقم الطلب</label>
-          <input type="text" id="track-id" placeholder="مثال: TA-1042 أو رقم الصيانة" />
-          <button type="button" class="btn btn-outline" id="track-btn">تتبع</button>
+          <label data-i18n="repairModelLabel">طراز الجهاز</label>
+          <input type="text" id="repair-model" data-i18n-placeholder="repairModelPh" placeholder="مثال: iPhone 13" />
+          <button type="button" class="btn btn-yellow" id="calc-repair" data-i18n="calcRepair">احسب السعر التقريبي</button>
+          <div class="result-box" id="repair-result" data-i18n="repairResultHint">اضغط احسب لمعرفة السعر بالدينار الكويتي.</div>
+          <label data-i18n="trackLabel">تتبع الصيانة برقم الطلب</label>
+          <input type="text" id="track-id" data-i18n-placeholder="trackPh" placeholder="مثال: TA-1042 أو رقم الصيانة" />
+          <button type="button" class="btn btn-outline" id="track-btn" data-i18n="trackBtn">تتبع</button>
           <div class="result-box" id="track-result"></div>
         </div>
       </section>
 
       <section class="section-box" id="sec-trade" data-section="trade">
-        <h3>💰 ثمّن جهازك</h3>
+        <h3 data-i18n="secTrade">💰 ثمّن جهازك</h3>
         <div class="form-grid">
-          <label>الجهاز</label>
+          <label data-i18n="tradeDeviceLabel">الجهاز</label>
           <select id="trade-device"></select>
-          <label>الحالة</label>
+          <label data-i18n="tradeGradeLabel">الحالة</label>
           <select id="trade-grade">
-            <option value="1">ممتاز A</option>
-            <option value="0.85">جيد B</option>
-            <option value="0.7">مقبول C</option>
+            <option value="1" data-i18n-opt="gradeA">ممتاز A</option>
+            <option value="0.85" data-i18n-opt="gradeB">جيد B</option>
+            <option value="0.7" data-i18n-opt="gradeC">مقبول C</option>
           </select>
-          <button type="button" class="btn btn-yellow" id="trade-calc">عرض سعر الشراء</button>
-          <div class="result-box" id="trade-result">اختر الجهاز والحالة.</div>
+          <button type="button" class="btn btn-yellow" id="trade-calc" data-i18n="tradeCalc">عرض سعر الشراء</button>
+          <div class="result-box" id="trade-result" data-i18n="tradeResultHint">اختر الجهاز والحالة.</div>
         </div>
       </section>
 
       <section class="section-box" id="sec-orders" data-section="orders">
-        <h3>📦 طلباتي</h3>
+        <h3 data-i18n="secOrders">📦 طلباتي</h3>
         <div id="orders-list"></div>
-        <p class="meta" id="orders-empty" style="color:var(--muted);font-size:13px">لا توجد طلبات بعد.</p>
+        <p class="meta" id="orders-empty" style="color:var(--muted);font-size:13px" data-i18n="ordersEmpty">لا توجد طلبات بعد.</p>
       </section>
 
       <section class="section-box" id="sec-admin" data-section="admin">
-        <h3>🏪 لوحة المحل</h3>
+        <h3 data-i18n="secAdmin">🏪 لوحة المحل</h3>
         <div class="form-grid">
-          <label>اسم المنتج</label>
+          <label data-i18n="adminNameLabel">اسم المنتج</label>
           <input type="text" id="admin-name" />
-          <label>السعر (د.ك)</label>
+          <label data-i18n="adminPriceLabel">السعر (د.ك)</label>
           <input type="number" id="admin-price" min="1" step="0.5" />
-          <label>القسم</label>
+          <label data-i18n="adminCatLabel">القسم</label>
           <select id="admin-cat">
-            <option value="new">جديد</option>
-            <option value="acc">اكسسوار</option>
+            <option value="new" data-i18n-opt="adminCatNew">جديد</option>
+            <option value="acc" data-i18n-opt="adminCatAcc">اكسسوار</option>
           </select>
-          <button type="button" class="btn btn-yellow" id="admin-add">إضافة منتج جديد</button>
+          <button type="button" class="btn btn-yellow" id="admin-add" data-i18n="adminAdd">إضافة منتج جديد</button>
         </div>
       </section>
 
       <section class="section-box panel-cart" id="panel-cart">
-        <h3>🛒 سلة التسوق</h3>
+        <h3 data-i18n="secCart">🛒 سلة التسوق</h3>
         <div id="cart-lines"></div>
         <p class="cart-total" id="cart-total">المجموع: 0 د.ك</p>
-        <button type="button" class="btn btn-yellow" id="checkout-btn" style="width:100%;margin-top:12px">إتمام الطلب عبر واتساب</button>
+        <button type="button" class="btn btn-yellow" id="checkout-btn" style="width:100%;margin-top:12px" data-i18n="checkoutBtn">إتمام الطلب عبر واتساب</button>
       </section>
     </main>
   </div>
 
-  <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <button type="button" data-nav="home" class="active"><span class="ico">🏠</span>الرئيسية</button>
-    <button type="button" data-nav="store"><span class="ico">🏬</span>المتجر</button>
-    <button type="button" data-nav="orders"><span class="ico">📦</span>طلباتي</button>
-    <button type="button" data-nav="cart"><span class="ico">🛒</span>السلة</button>
-    <button type="button" data-nav="menu"><span class="ico">☰</span>القائمة</button>
+  <nav class="bottom-nav" aria-label="التنقل السفلي" id="bottom-nav">
+    <button type="button" data-nav="home" class="active"><span class="ico">🏠</span><span data-i18n="navHome">الرئيسية</span></button>
+    <button type="button" data-nav="store"><span class="ico">🏬</span><span data-i18n="navStore">المتجر</span></button>
+    <button type="button" data-nav="orders"><span class="ico">📦</span><span data-i18n="navOrders">طلباتي</span></button>
+    <button type="button" data-nav="cart"><span class="ico">🛒</span><span data-i18n="navCart">السلة</span></button>
+    <button type="button" data-nav="menu"><span class="ico">☰</span><span data-i18n="navMenu">القائمة</span></button>
   </nav>
 
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer" aria-label="القائمة الجانبية">
     <button type="button" class="close-drawer" id="close-drawer">✕</button>
-    <h4>التسوق</h4>
-    <button type="button" class="link" data-goto="cart">سلة التسوق</button>
-    <button type="button" class="link" data-goto="new">هواتف جديدة</button>
-    <button type="button" class="link" data-goto="used">مستعملة</button>
-    <button type="button" class="link" data-goto="repair">تتبع الصيانة</button>
-    <h4>الحقوق والسياسات</h4>
-  <a href="#policy-privacy" class="policy">خصوصية</a>
-  <a href="#policy-refund" class="policy">استرجاع</a>
-  <a href="#policy-warranty" class="policy">ضمان</a>
-  <a href="#policy-terms" class="policy">شروط</a>
-  <a href="#policy-ip" class="policy">حقوق ملكية</a>
-    <h4>تواصل</h4>
-    <a href="tel:+96555915581">اتصل — 55915581</a>
-    <a href="https://wa.me/96555915581" target="_blank" rel="noopener">واتساب</a>
-    <a href="https://maps.google.com/?q=Al+Jahra+Khan+Al+Khalili" target="_blank" rel="noopener">موقع المحل</a>
+    <h4 data-i18n="drawerShop">التسوق</h4>
+    <button type="button" class="link" data-goto="cart" data-i18n="drawerCart">سلة التسوق</button>
+    <button type="button" class="link" data-goto="new" data-i18n="drawerNewPhones">هواتف جديدة</button>
+    <button type="button" class="link" data-goto="used" data-i18n="drawerUsed">مستعملة</button>
+    <button type="button" class="link" data-goto="repair" data-i18n="drawerTrackRepair">تتبع الصيانة</button>
+    <h4 data-i18n="drawerPolicies">الحقوق والسياسات</h4>
+  <a href="#policy-privacy" class="policy" data-i18n="policyPrivacy">خصوصية</a>
+  <a href="#policy-refund" class="policy" data-i18n="policyRefund">استرجاع</a>
+  <a href="#policy-warranty" class="policy" data-i18n="policyWarranty">ضمان</a>
+  <a href="#policy-terms" class="policy" data-i18n="policyTerms">شروط</a>
+  <a href="#policy-ip" class="policy" data-i18n="policyIp">حقوق ملكية</a>
+    <h4 data-i18n="drawerContact">تواصل</h4>
+    <a href="tel:+96555915581" data-i18n="drawerCall">اتصل — 55915581</a>
+    <a href="https://wa.me/96555915581" target="_blank" rel="noopener" data-i18n="whatsapp">واتساب</a>
+    <a href="https://maps.google.com/?q=Al+Jahra+Khan+Al+Khalili" target="_blank" rel="noopener" data-i18n="drawerLocation">موقع المحل</a>
   </aside>
 
   <div id="policy-modals" class="hidden"></div>
@@ -637,8 +680,308 @@
   const STORE_CART = "trend_jahra_cart_v1";
   const STORE_ORDERS = "trend_jahra_orders_v1";
   const STORE_PRODUCTS = "trend_jahra_extra_products_v1";
+  const STORE_LANG = "trend_jahra_lang";
 
   const WA = "96555915581";
+
+  const STRINGS = {
+    ar: {
+      pageTitle: "شركة تريند الجهراء",
+      brandTitle: "شركة تريند الجهراء",
+      brandSub: "بيع • شراء • تثمين للهواتف | TREND AL JAHARA",
+      whatsapp: "واتساب",
+      address: "الجهراء، خلف جمعية الجهراء التعاونية (الجديد) - سوق خان الخليلي",
+      searchPlaceholder: "ابحث عن هاتف، اكسسوار، كفر...",
+      openNow: "المحل مفتوح الآن",
+      catHome: "الرئيسية",
+      catNew: "جديد",
+      catUsed: "مستعمل",
+      catAcc: "اكسسوارات",
+      catCovers: "كفرات",
+      catRepair: "صيانة",
+      catTrade: "ثمّن جهازك",
+      catOrders: "طلباتي",
+      catAdmin: "لوحة المحل",
+      heroTitle: "كل أقسام المحل في تطبيق واحد",
+      heroNew: "ابدأ من الجديد",
+      heroRepair: "احسب صيانة",
+      secNew: "📱 هواتف جديدة",
+      secUsed: "♻️ هواتف مستعملة",
+      secAcc: "🔌 اكسسوارات",
+      secCovers: "🛡️ كفرات",
+      coverPickColor: "اختر لون الكفر",
+      secRepair: "🔧 الصيانة",
+      repairFaultLabel: "نوع العطل",
+      repairScreen: "استبدال شاشة",
+      repairBattery: "بطارية",
+      repairPort: "منفذ شحن",
+      repairCamera: "كاميرا",
+      repairClean: "تنظيف وماء",
+      repairModelLabel: "طراز الجهاز",
+      repairModelPh: "مثال: iPhone 13",
+      calcRepair: "احسب السعر التقريبي",
+      repairResultHint: "اضغط احسب لمعرفة السعر بالدينار الكويتي.",
+      trackLabel: "تتبع الصيانة برقم الطلب",
+      trackPh: "مثال: TA-1042 أو رقم الصيانة",
+      trackBtn: "تتبع",
+      secTrade: "💰 ثمّن جهازك",
+      tradeDeviceLabel: "الجهاز",
+      tradeGradeLabel: "الحالة",
+      gradeA: "ممتاز A",
+      gradeB: "جيد B",
+      gradeC: "مقبول C",
+      tradeCalc: "عرض سعر الشراء",
+      tradeResultHint: "اختر الجهاز والحالة.",
+      secOrders: "📦 طلباتي",
+      ordersEmpty: "لا توجد طلبات بعد.",
+      secAdmin: "🏪 لوحة المحل",
+      adminNameLabel: "اسم المنتج",
+      adminPriceLabel: "السعر (د.ك)",
+      adminCatLabel: "القسم",
+      adminCatNew: "جديد",
+      adminCatAcc: "اكسسوار",
+      adminAdd: "إضافة منتج جديد",
+      secCart: "🛒 سلة التسوق",
+      checkoutBtn: "إتمام الطلب عبر واتساب",
+      navHome: "الرئيسية",
+      navStore: "المتجر",
+      navOrders: "طلباتي",
+      navCart: "السلة",
+      navMenu: "القائمة",
+      drawerShop: "التسوق",
+      drawerCart: "سلة التسوق",
+      drawerNewPhones: "هواتف جديدة",
+      drawerUsed: "مستعملة",
+      drawerTrackRepair: "تتبع الصيانة",
+      drawerPolicies: "الحقوق والسياسات",
+      policyPrivacy: "خصوصية",
+      policyRefund: "استرجاع",
+      policyWarranty: "ضمان",
+      policyTerms: "شروط",
+      policyIp: "حقوق ملكية",
+      drawerContact: "تواصل",
+      drawerCall: "اتصل — 55915581",
+      drawerLocation: "موقع المحل",
+      ariaCart: "السلة",
+      ariaMenu: "القائمة",
+      ariaBottomNav: "التنقل السفلي",
+      ariaDrawer: "القائمة الجانبية",
+      addToCart: "أضف للسلة",
+      added: "✓ أُضيف",
+      usedMeta: "حالة",
+      battery: "بطارية",
+      cartEmpty: "السلة فارغة.",
+      total: "المجموع",
+      currency: "د.ك",
+      orderStatusSent: "تم الإرسال — بانتظار تأكيد المحل",
+      orderCreated: "تم إنشاء الطلب",
+      whatsappOpen: "سيتم فتح واتساب المحل.",
+      waNewOrder: "طلب جديد",
+      waStore: "شركة تريند الجهراء",
+      tradeBuyPrice: "سعر شراء تقريبي لـ",
+      tradeConfirm: "للتأكيد زُر المحل أو واتساب.",
+      repairEst: "تقدير صيانة",
+      repairFrom: "من",
+      repairTo: "إلى",
+      repairApprox: "(تقريبي).",
+      yourDevice: "جهازك",
+      trackNotFound: "لم يُعثر على الطلب محلياً — اتصل بالمحل إن كان طلب صيانة قديماً.",
+      trackEnterId: "أدخل رقم الطلب.",
+      adminIncomplete: "أكمل الاسم والسعر.",
+      adminSaved: "تمت إضافة المنتج (محفوظ على هذا الجهاز).",
+      policyTitlePrivacy: "سياسة الخصوصية",
+      policyTitleRefund: "سياسة الاسترجاع",
+      policyTitleWarranty: "الضمان",
+      policyTitleTerms: "الشروط",
+      policyTitleIp: "حقوق الملكية",
+      policyBody: "نص سياسة توضيحي — راجع المحل للنسخة الرسمية.",
+      policyFooter: "شركة تريند الجهراء — الجهراء.",
+      colorBlack: "أسود",
+      colorYellow: "أصفر",
+      colorBlue: "أزرق",
+      colorWhite: "أبيض",
+    },
+    en: {
+      pageTitle: "Trend Al Jahra Co.",
+      brandTitle: "Trend Al Jahra Co.",
+      brandSub: "Buy • Sell • Trade-in Phones | TREND AL JAHARA",
+      whatsapp: "WhatsApp",
+      address: "Al Jahra, Behind Al Jahra Cooperative Society (New) - Khan Al Khalili Souq",
+      searchPlaceholder: "Search phones, accessories, cases...",
+      openNow: "Open now",
+      catHome: "Home",
+      catNew: "New",
+      catUsed: "Used",
+      catAcc: "Accessories",
+      catCovers: "Cases",
+      catRepair: "Repair",
+      catTrade: "Trade-in",
+      catOrders: "My orders",
+      catAdmin: "Store panel",
+      heroTitle: "Every store section in one app",
+      heroNew: "Shop new phones",
+      heroRepair: "Estimate repair",
+      secNew: "📱 New phones",
+      secUsed: "♻️ Used phones",
+      secAcc: "🔌 Accessories",
+      secCovers: "🛡️ Cases",
+      coverPickColor: "Pick a case color",
+      secRepair: "🔧 Repair",
+      repairFaultLabel: "Issue type",
+      repairScreen: "Screen replacement",
+      repairBattery: "Battery",
+      repairPort: "Charging port",
+      repairCamera: "Camera",
+      repairClean: "Cleaning & water damage",
+      repairModelLabel: "Device model",
+      repairModelPh: "e.g. iPhone 13",
+      calcRepair: "Get approximate price",
+      repairResultHint: "Tap calculate for an estimate in Kuwaiti Dinar.",
+      trackLabel: "Track repair by order ID",
+      trackPh: "e.g. TA-1042 or repair ticket",
+      trackBtn: "Track",
+      secTrade: "💰 Trade-in your device",
+      tradeDeviceLabel: "Device",
+      tradeGradeLabel: "Condition",
+      gradeA: "Excellent A",
+      gradeB: "Good B",
+      gradeC: "Fair C",
+      tradeCalc: "Show buy-back price",
+      tradeResultHint: "Choose device and condition.",
+      secOrders: "📦 My orders",
+      ordersEmpty: "No orders yet.",
+      secAdmin: "🏪 Store panel",
+      adminNameLabel: "Product name",
+      adminPriceLabel: "Price (KWD)",
+      adminCatLabel: "Category",
+      adminCatNew: "New",
+      adminCatAcc: "Accessory",
+      adminAdd: "Add new product",
+      secCart: "🛒 Shopping cart",
+      checkoutBtn: "Checkout via WhatsApp",
+      navHome: "Home",
+      navStore: "Store",
+      navOrders: "Orders",
+      navCart: "Cart",
+      navMenu: "Menu",
+      drawerShop: "Shopping",
+      drawerCart: "Shopping cart",
+      drawerNewPhones: "New phones",
+      drawerUsed: "Used",
+      drawerTrackRepair: "Track repair",
+      drawerPolicies: "Policies",
+      policyPrivacy: "Privacy",
+      policyRefund: "Returns",
+      policyWarranty: "Warranty",
+      policyTerms: "Terms",
+      policyIp: "IP rights",
+      drawerContact: "Contact",
+      drawerCall: "Call — 55915581",
+      drawerLocation: "Store location",
+      ariaCart: "Cart",
+      ariaMenu: "Menu",
+      ariaBottomNav: "Bottom navigation",
+      ariaDrawer: "Side menu",
+      addToCart: "Add to cart",
+      added: "✓ Added",
+      usedMeta: "Grade",
+      battery: "Battery",
+      cartEmpty: "Your cart is empty.",
+      total: "Total",
+      currency: "KWD",
+      orderStatusSent: "Sent — awaiting store confirmation",
+      orderCreated: "Order created",
+      whatsappOpen: "WhatsApp will open.",
+      waNewOrder: "New order",
+      waStore: "Trend Al Jahra Co.",
+      tradeBuyPrice: "Approx. buy-back for",
+      tradeConfirm: "Visit the store or WhatsApp to confirm.",
+      repairEst: "Repair estimate for",
+      repairFrom: "from",
+      repairTo: "to",
+      repairApprox: "(approx.).",
+      yourDevice: "your device",
+      trackNotFound: "Order not found locally — call the store for older repair tickets.",
+      trackEnterId: "Enter order ID.",
+      adminIncomplete: "Enter name and price.",
+      adminSaved: "Product added (saved on this device).",
+      policyTitlePrivacy: "Privacy policy",
+      policyTitleRefund: "Return policy",
+      policyTitleWarranty: "Warranty",
+      policyTitleTerms: "Terms",
+      policyTitleIp: "Intellectual property",
+      policyBody: "Demo policy text — ask the store for the official version.",
+      policyFooter: "Trend Al Jahra Co. — Al Jahra.",
+      colorBlack: "Black",
+      colorYellow: "Yellow",
+      colorBlue: "Blue",
+      colorWhite: "White",
+    },
+  };
+
+  const PRODUCT_I18N = {
+    a1: { ar: "شاحن سريع 65W", en: "65W Fast Charger" },
+    a2: { ar: "سماعة بلوتوث", en: "Bluetooth Earbuds" },
+    a3: { ar: "حامل سيارة", en: "Car Mount" },
+    a4: { ar: "كابل USB-C", en: "USB-C Cable" },
+    c1: { ar: "كفر سيليكون فاخر", en: "Premium Silicone Case" },
+    c2: { ar: "كفر شفاف مقوى", en: "Reinforced Clear Case" },
+    c3: { ar: "كفر محفظة", en: "Wallet Case" },
+    c4: { ar: "كفر مضاد للصدمات", en: "Shockproof Case" },
+  };
+
+  let lang = localStorage.getItem(STORE_LANG) === "en" ? "en" : "ar";
+
+  function t(key) {
+    return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.ar[key] || key;
+  }
+
+  function productName(p) {
+    const row = PRODUCT_I18N[p.id];
+    if (row) return row[lang];
+    return p.name;
+  }
+
+  function formatPrice(amount) {
+    return `${amount} ${t("currency")}`;
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+    });
+    document.querySelectorAll("[data-i18n-opt]").forEach((el) => {
+      el.textContent = t(el.getAttribute("data-i18n-opt"));
+    });
+    const btnCart = document.getElementById("btn-cart");
+    if (btnCart) btnCart.setAttribute("aria-label", t("ariaCart"));
+    const btnMenu = document.getElementById("btn-menu");
+    if (btnMenu) btnMenu.setAttribute("aria-label", t("ariaMenu"));
+    const bottomNav = document.getElementById("bottom-nav");
+    if (bottomNav) bottomNav.setAttribute("aria-label", t("ariaBottomNav"));
+    const drawer = document.getElementById("drawer");
+    if (drawer) drawer.setAttribute("aria-label", t("ariaDrawer"));
+    document.getElementById("lang-ar").classList.toggle("active", lang === "ar");
+    document.getElementById("lang-en").classList.toggle("active", lang === "en");
+    renderColorDots();
+    renderGrids();
+    renderCartPanel();
+    renderOrders();
+  }
+
+  function setLang(next) {
+    if (next !== "ar" && next !== "en") return;
+    lang = next;
+    localStorage.setItem(STORE_LANG, lang);
+    applyI18n();
+  }
 
   const catalog = {
     new: [
@@ -705,15 +1048,17 @@
   }
 
   function cardHtml(p, opts) {
+    const disp = productName(p);
     const meta = opts === "used"
-      ? `<span class="meta">حالة ${p.grade} • بطارية ${p.battery}</span>`
+      ? `<span class="meta">${t("usedMeta")} ${p.grade} • ${t("battery")} ${p.battery}</span>`
       : "";
+    const payload = JSON.stringify({ id: p.id, name: disp, price: p.price });
     return `<div class="card" data-id="${p.id}">
       <span class="emoji">${p.emoji || "📦"}</span>
-      <span class="name">${p.name}</span>
+      <span class="name">${disp}</span>
       ${meta}
-      <span class="price">${p.price} د.ك</span>
-      <button type="button" class="btn btn-yellow btn-sm add" data-add='${JSON.stringify({ id: p.id, name: p.name, price: p.price })}'>أضف للسلة</button>
+      <span class="price">${formatPrice(p.price)}</span>
+      <button type="button" class="btn btn-yellow btn-sm add" data-add='${payload.replace(/'/g, "&#39;")}'>${t("addToCart")}</button>
     </div>`;
   }
 
@@ -732,9 +1077,10 @@
   function bindAddButtons() {
     document.querySelectorAll("[data-add]").forEach((btn) => {
       btn.onclick = () => {
-        addToCart(JSON.parse(btn.getAttribute("data-add")));
-        btn.textContent = "✓ أُضيف";
-        setTimeout(() => { btn.textContent = "أضف للسلة"; }, 800);
+        const raw = btn.getAttribute("data-add").replace(/&#39;/g, "'");
+        addToCart(JSON.parse(raw));
+        btn.textContent = t("added");
+        setTimeout(() => { btn.textContent = t("addToCart"); }, 800);
       };
     });
   }
@@ -743,8 +1089,8 @@
     const el = document.getElementById("cart-lines");
     const panel = document.getElementById("panel-cart");
     if (!cart.length) {
-      el.innerHTML = "<p style='color:var(--muted);font-size:13px'>السلة فارغة.</p>";
-      document.getElementById("cart-total").textContent = "المجموع: 0 د.ك";
+      el.innerHTML = `<p style='color:var(--muted);font-size:13px'>${t("cartEmpty")}</p>`;
+      document.getElementById("cart-total").textContent = `${t("total")}: 0 ${t("currency")}`;
       panel.classList.remove("open");
       return;
     }
@@ -752,10 +1098,10 @@
     el.innerHTML = cart
       .map((x) => {
         total += x.price * x.qty;
-        return `<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${x.price * x.qty} د.ك</span></div>`;
+        return `<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${formatPrice((x.price * x.qty).toFixed(1))}</span></div>`;
       })
       .join("");
-    document.getElementById("cart-total").textContent = `المجموع: ${total.toFixed(1)} د.ك`;
+    document.getElementById("cart-total").textContent = `${t("total")}: ${total.toFixed(1)} ${t("currency")}`;
   }
 
   function renderOrders() {
@@ -773,7 +1119,7 @@
         <div class="id">${o.id}</div>
         <div style="font-size:12px;margin-top:4px;color:var(--muted)">${o.date}</div>
         <div class="progress"><span style="width:${o.progress}%"></span></div>
-        <div style="font-size:12px">${o.status}</div>
+        <div style="font-size:12px">${o.statusKey ? t(o.statusKey) : o.status}</div>
       </div>`
       )
       .join("");
@@ -801,21 +1147,22 @@
     if (!cart.length) return;
     const id = genOrderId();
     const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-    const lines = cart.map((x) => `${x.name} ×${x.qty} = ${x.price * x.qty} د.ك`).join("\n");
+    const lines = cart.map((x) => `${x.name} ×${x.qty} = ${x.price * x.qty} ${t("currency")}`).join("\n");
     const msg = encodeURIComponent(
-      `طلب جديد ${id}\nشركة تريند الجهراء\n---\n${lines}\n---\nالمجموع: ${total.toFixed(1)} د.ك`
+      `${t("waNewOrder")} ${id}\n${t("waStore")}\n---\n${lines}\n---\n${t("total")}: ${total.toFixed(1)} ${t("currency")}`
     );
     orders.unshift({
       id,
-      date: new Date().toLocaleString("ar-KW", { timeZone: "Asia/Kuwait" }),
+      date: new Date().toLocaleString(lang === "ar" ? "ar-KW" : "en-GB", { timeZone: "Asia/Kuwait" }),
       progress: 25,
-      status: "تم الإرسال — بانتظار تأكيد المحل",
+      statusKey: "orderStatusSent",
+      status: t("orderStatusSent"),
     });
     saveOrders();
     cart = [];
     saveCart();
     renderCartPanel();
-    alert(`تم إنشاء الطلب: ${id}\nسيتم فتح واتساب المحل.`);
+    alert(`${t("orderCreated")}: ${id}\n${t("whatsappOpen")}`);
     window.open(`https://wa.me/${WA}?text=${msg}`, "_blank");
     scrollToSection("orders");
   };
@@ -868,27 +1215,35 @@
   document.getElementById("go-new").onclick = () => scrollToSection("new");
   document.getElementById("go-repair").onclick = () => scrollToSection("repair");
 
-  const colors = [
-    { name: "أسود", hex: "#000000" },
-    { name: "أصفر", hex: "#FFC400" },
-    { name: "أزرق", hex: "#2563eb" },
-    { name: "أبيض", hex: "#ffffff" },
+  const COLOR_DEFS = [
+    { key: "colorBlack", hex: "#000000" },
+    { key: "colorYellow", hex: "#FFC400" },
+    { key: "colorBlue", hex: "#2563eb" },
+    { key: "colorWhite", hex: "#ffffff" },
   ];
-  const dots = document.getElementById("color-dots");
-  const preview = document.getElementById("cover-preview");
-  colors.forEach((c, i) => {
-    const d = document.createElement("button");
-    d.type = "button";
-    d.className = "color-dot" + (i === 0 ? " active" : "");
-    d.style.background = c.hex;
-    d.title = c.name;
-    d.onclick = () => {
-      preview.style.background = c.hex;
-      document.querySelectorAll(".color-dot").forEach((x) => x.classList.remove("active"));
-      d.classList.add("active");
-    };
-    dots.appendChild(d);
-  });
+  let activeColorHex = "#000000";
+
+  function renderColorDots() {
+    const dots = document.getElementById("color-dots");
+    const preview = document.getElementById("cover-preview");
+    dots.innerHTML = "";
+    COLOR_DEFS.forEach((c, i) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      const isActive = c.hex === activeColorHex || (i === 0 && !COLOR_DEFS.some((x) => x.hex === activeColorHex));
+      d.className = "color-dot" + (isActive ? " active" : "");
+      d.style.background = c.hex;
+      d.title = t(c.key);
+      d.onclick = () => {
+        activeColorHex = c.hex;
+        preview.style.background = c.hex;
+        document.querySelectorAll(".color-dot").forEach((x) => x.classList.remove("active"));
+        d.classList.add("active");
+      };
+      dots.appendChild(d);
+    });
+    preview.style.background = activeColorHex;
+  }
 
   const tradeSel = document.getElementById("trade-device");
   Object.keys(tradeBase).forEach((k) => {
@@ -902,31 +1257,36 @@
     const dev = tradeSel.value;
     const mult = parseFloat(document.getElementById("trade-grade").value);
     const val = Math.round(tradeBase[dev] * mult);
-    document.getElementById("trade-result").textContent = `سعر شراء تقريبي لـ ${dev}: ${val} د.ك — للتأكيد زُر المحل أو واتساب.`;
+    document.getElementById("trade-result").textContent =
+      `${t("tradeBuyPrice")} ${dev}: ${val} ${t("currency")} — ${t("tradeConfirm")}`;
   };
 
   document.getElementById("calc-repair").onclick = () => {
     const base = parseFloat(document.getElementById("repair-type").value);
-    const model = document.getElementById("repair-model").value.trim() || "جهازك";
+    const model = document.getElementById("repair-model").value.trim() || t("yourDevice");
     const extra = model.toLowerCase().includes("iphone") ? 15 : 0;
-    document.getElementById("repair-result").textContent = `تقدير صيانة ${model}: من ${base + extra} إلى ${base + extra + 20} د.ك (تقريبي).`;
+    const lo = base + extra;
+    const hi = base + extra + 20;
+    document.getElementById("repair-result").textContent =
+      `${t("repairEst")} ${model}: ${t("repairFrom")} ${lo} ${t("repairTo")} ${hi} ${t("currency")} ${t("repairApprox")}`;
   };
 
   document.getElementById("track-btn").onclick = () => {
-    const t = document.getElementById("track-id").value.trim();
-    const found = orders.find((o) => o.id === t);
+    const trackId = document.getElementById("track-id").value.trim();
+    const found = orders.find((o) => o.id === trackId);
+    const statusText = found ? (found.statusKey ? t(found.statusKey) : found.status) : "";
     document.getElementById("track-result").textContent = found
-      ? `${found.id}: ${found.status} (${found.progress}%)`
-      : t
-        ? "لم يُعثر على الطلب محلياً — اتصل بالمحل إن كان طلب صيانة قديماً."
-        : "أدخل رقم الطلب.";
+      ? `${found.id}: ${statusText} (${found.progress}%)`
+      : trackId
+        ? t("trackNotFound")
+        : t("trackEnterId");
   };
 
   document.getElementById("admin-add").onclick = () => {
     const name = document.getElementById("admin-name").value.trim();
     const price = parseFloat(document.getElementById("admin-price").value);
     const cat = document.getElementById("admin-cat").value;
-    if (!name || !price) return alert("أكمل الاسم والسعر.");
+    if (!name || !price) return alert(t("adminIncomplete"));
     extraProducts.push({
       id: "x" + Date.now(),
       name,
@@ -937,8 +1297,11 @@
     saveExtra();
     document.getElementById("admin-name").value = "";
     document.getElementById("admin-price").value = "";
-    alert("تمت إضافة المنتج (محفوظ على هذا الجهاز).");
+    alert(t("adminSaved"));
   };
+
+  document.getElementById("lang-ar").onclick = () => setLang("ar");
+  document.getElementById("lang-en").onclick = () => setLang("en");
 
   document.getElementById("search").oninput = (e) => {
     const q = e.target.value.trim().toLowerCase();
@@ -953,13 +1316,14 @@
       ev.preventDefault();
       openDrawer(false);
       const titles = {
-        "#policy-privacy": "سياسة الخصوصية",
-        "#policy-refund": "سياسة الاسترجاع",
-        "#policy-warranty": "الضمان",
-        "#policy-terms": "الشروط",
-        "#policy-ip": "حقوق الملكية",
+        "#policy-privacy": "policyTitlePrivacy",
+        "#policy-refund": "policyTitleRefund",
+        "#policy-warranty": "policyTitleWarranty",
+        "#policy-terms": "policyTitleTerms",
+        "#policy-ip": "policyTitleIp",
       };
-      alert(titles[a.getAttribute("href")] + "\n\nنص سياسة توضيحي — راجع المحل للنسخة الرسمية.\nشركة تريند الجهراء — الجهراء.");
+      const href = a.getAttribute("href");
+      alert(t(titles[href]) + "\n\n" + t("policyBody") + "\n" + t("policyFooter"));
     };
   });
 
@@ -977,10 +1341,8 @@
   tickClock();
   setInterval(tickClock, 1000);
 
-  renderGrids();
   renderCartBadge();
-  renderOrders();
-  renderCartPanel();
+  applyI18n();
 })();
   </script>
   <script src="/js/firebase-config.js"></script>

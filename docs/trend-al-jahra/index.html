@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>شركة تريند الجهراء</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --yellow: #ffc400;
+      --white: #ffffff;
+      --muted: #a3a3a3;
+      --card: #141414;
+      --border: #2a2a2a;
+      --green: #22c55e;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.5;
+      padding-bottom: calc(72px + var(--safe-bottom));
+      min-height: 100vh;
+    }
+    button, input, select, textarea { font: inherit; }
+    a { color: var(--yellow); text-decoration: none; }
+    .app { max-width: 480px; margin: 0 auto; }
+
+  /* Header */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .logo-diamond {
+      width: 100%;
+      height: 100%;
+      background: var(--white);
+      border: 3px solid var(--yellow);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-phone {
+      transform: rotate(-45deg);
+      font-size: 22px;
+      filter: grayscale(1) brightness(0);
+    }
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .brand-text .sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+  .icon-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 12px;
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      background: var(--yellow);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-bar {
+      margin-top: 10px;
+      background: var(--yellow);
+      color: #000;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .contact-bar a { color: #000; font-weight: 700; }
+    .address-line {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .search-block { padding: 12px 14px 8px; }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--white);
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+    }
+    #live-clock { color: var(--white); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .cats-wrap {
+      padding: 4px 0 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cats-wrap::-webkit-scrollbar { display: none; }
+    .cats {
+      display: flex;
+      gap: 8px;
+      padding: 0 14px;
+      width: max-content;
+    }
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--white);
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-pill.active {
+      background: var(--yellow);
+      color: #000;
+      border-color: var(--yellow);
+      font-weight: 700;
+    }
+
+    main { padding: 0 14px 20px; }
+    .hero {
+      text-align: center;
+      padding: 20px 8px 24px;
+    }
+    .hero h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-yellow { background: var(--yellow); color: #000; }
+    .btn-white { background: var(--white); color: #000; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+    }
+    .btn-sm { padding: 8px 12px; font-size: 12px; }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .section-box h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card .emoji { font-size: 28px; text-align: center; }
+    .card .name { font-size: 12px; font-weight: 600; min-height: 2.4em; }
+    .card .price { font-size: 13px; color: var(--yellow); font-weight: 700; }
+    .card .meta { font-size: 11px; color: var(--muted); }
+    .card .add { margin-top: auto; width: 100%; }
+
+    .cover-demo {
+      text-align: center;
+      padding: 12px;
+    }
+    .cover-big {
+      width: 120px;
+      height: 200px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      transition: background 0.2s;
+    }
+    .color-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      cursor: pointer;
+    }
+    .color-dot.active { box-shadow: 0 0 0 3px var(--yellow); }
+
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    .form-grid label { font-size: 12px; color: var(--muted); }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--white);
+    }
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px dashed var(--yellow);
+      font-size: 14px;
+    }
+
+    .order-item {
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .order-item .id { font-weight: 700; color: var(--yellow); font-size: 13px; }
+    .progress {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--yellow);
+      border-radius: 999px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #111;
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      display: flex;
+      justify-content: space-around;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .bottom-nav button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .bottom-nav button .ico { font-size: 20px; }
+    .bottom-nav button.active { color: var(--yellow); font-weight: 700; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(300px, 85vw);
+      height: 100%;
+      background: #111;
+      border-left: 1px solid var(--border);
+      z-index: 90;
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+      overflow-y: auto;
+      padding: 20px 16px calc(20px + var(--safe-bottom));
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h4 {
+      font-size: 14px;
+      color: var(--yellow);
+      margin: 16px 0 8px;
+    }
+    .drawer h4:first-child { margin-top: 0; }
+    .drawer a, .drawer button.link {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 10px 0;
+      border: none;
+      background: none;
+      color: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer .close-drawer {
+      margin-bottom: 12px;
+      text-align: left;
+      font-size: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .panel-cart, .panel-checkout {
+      display: none;
+    }
+    .panel-cart.open, .panel-checkout.open { display: block; }
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .cart-total {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+    .hidden { display: none !important; }
+    [data-section] { scroll-margin-top: 120px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="header-row">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <div class="logo-diamond"><span class="logo-phone">📱</span></div>
+          </div>
+          <div class="brand-text">
+            <h1>شركة تريند الجهراء</h1>
+            <p class="sub">بيع • شراء • تثمين للهواتف | TREND AL JAHARA</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-cart" aria-label="السلة">
+            🛒
+            <span class="badge" id="cart-badge">0</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-menu" aria-label="القائمة">☰</button>
+        </div>
+      </div>
+      <div class="contact-bar">
+        <a href="tel:+96555915581">55915581</a>
+        |
+        <a href="tel:+96555247654">55247654</a>
+        —
+        <a href="https://wa.me/96555915581" target="_blank" rel="noopener">واتساب</a>
+      </div>
+      <p class="address-line">الجهراء، خلف جمعية الجهراء التعاونية (الجديد) - سوق خان الخليلي</p>
+    </header>
+
+    <div class="search-block">
+      <input type="search" class="search-input" id="search" placeholder="ابحث عن هاتف، اكسسوار، كفر..." autocomplete="off" />
+      <div class="status-row">
+        <span class="dot-green" aria-hidden="true"></span>
+        <span>المحل مفتوح الآن</span>
+        <span>•</span>
+        <span id="live-clock">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="cats-wrap">
+      <div class="cats" id="cats">
+        <button type="button" class="cat-pill active" data-cat="home">الرئيسية</button>
+        <button type="button" class="cat-pill" data-cat="new">جديد</button>
+        <button type="button" class="cat-pill" data-cat="used">مستعمل</button>
+        <button type="button" class="cat-pill" data-cat="acc">اكسسوارات</button>
+        <button type="button" class="cat-pill" data-cat="covers">كفرات</button>
+        <button type="button" class="cat-pill" data-cat="repair">صيانة</button>
+        <button type="button" class="cat-pill" data-cat="trade">ثمّن جهازك</button>
+        <button type="button" class="cat-pill" data-cat="orders">طلباتي</button>
+        <button type="button" class="cat-pill" data-cat="admin">لوحة المحل</button>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <section class="hero" id="view-home" data-section="home">
+        <h2>كل أقسام المحل في تطبيق واحد</h2>
+        <div class="hero-btns">
+          <button type="button" class="btn btn-yellow" id="go-new">ابدأ من الجديد</button>
+          <button type="button" class="btn btn-white" id="go-repair">احسب صيانة</button>
+        </div>
+      </section>
+
+      <section class="section-box" id="sec-new" data-section="new">
+        <h3>📱 هواتف جديدة</h3>
+        <div class="cards" id="grid-new"></div>
+      </section>
+
+      <section class="section-box" id="sec-used" data-section="used">
+        <h3>♻️ هواتف مستعملة</h3>
+        <div class="cards" id="grid-used"></div>
+      </section>
+
+      <section class="section-box" id="sec-acc" data-section="acc">
+        <h3>🔌 اكسسوارات</h3>
+        <div class="cards" id="grid-acc"></div>
+      </section>
+
+      <section class="section-box" id="sec-covers" data-section="covers">
+        <h3>🛡️ كفرات</h3>
+        <div class="cover-demo">
+          <div class="cover-big" id="cover-preview" style="background:#000"></div>
+          <p class="meta" style="text-align:center;margin-bottom:10px;color:var(--muted);font-size:12px">اختر لون الكفر</p>
+          <div class="color-dots" id="color-dots"></div>
+        </div>
+        <div class="cards" id="grid-covers"></div>
+      </section>
+
+      <section class="section-box" id="sec-repair" data-section="repair">
+        <h3>🔧 الصيانة</h3>
+        <div class="form-grid">
+          <label>نوع العطل</label>
+          <select id="repair-type">
+            <option value="50">استبدال شاشة</option>
+            <option value="25">بطارية</option>
+            <option value="15">منفذ شحن</option>
+            <option value="35">كاميرا</option>
+            <option value="10">تنظيف وماء</option>
+          </select>
+          <label>طراز الجهاز</label>
+          <input type="text" id="repair-model" placeholder="مثال: iPhone 13" />
+          <button type="button" class="btn btn-yellow" id="calc-repair">احسب السعر التقريبي</button>
+          <div class="result-box" id="repair-result">اضغط احسب لمعرفة السعر بالدينار الكويتي.</div>
+          <label>تتبع الصيانة برقم الطلب</label>
+          <input type="text" id="track-id" placeholder="مثال: TA-1042 أو رقم الصيانة" />
+          <button type="button" class="btn btn-outline" id="track-btn">تتبع</button>
+          <div class="result-box" id="track-result"></div>
+        </div>
+      </section>
+
+      <section class="section-box" id="sec-trade" data-section="trade">
+        <h3>💰 ثمّن جهازك</h3>
+        <div class="form-grid">
+          <label>الجهاز</label>
+          <select id="trade-device"></select>
+          <label>الحالة</label>
+          <select id="trade-grade">
+            <option value="1">ممتاز A</option>
+            <option value="0.85">جيد B</option>
+            <option value="0.7">مقبول C</option>
+          </select>
+          <button type="button" class="btn btn-yellow" id="trade-calc">عرض سعر الشراء</button>
+          <div class="result-box" id="trade-result">اختر الجهاز والحالة.</div>
+        </div>
+      </section>
+
+      <section class="section-box" id="sec-orders" data-section="orders">
+        <h3>📦 طلباتي</h3>
+        <div id="orders-list"></div>
+        <p class="meta" id="orders-empty" style="color:var(--muted);font-size:13px">لا توجد طلبات بعد.</p>
+      </section>
+
+      <section class="section-box" id="sec-admin" data-section="admin">
+        <h3>🏪 لوحة المحل</h3>
+        <div class="form-grid">
+          <label>اسم المنتج</label>
+          <input type="text" id="admin-name" />
+          <label>السعر (د.ك)</label>
+          <input type="number" id="admin-price" min="1" step="0.5" />
+          <label>القسم</label>
+          <select id="admin-cat">
+            <option value="new">جديد</option>
+            <option value="acc">اكسسوار</option>
+          </select>
+          <button type="button" class="btn btn-yellow" id="admin-add">إضافة منتج جديد</button>
+        </div>
+      </section>
+
+      <section class="section-box panel-cart" id="panel-cart">
+        <h3>🛒 سلة التسوق</h3>
+        <div id="cart-lines"></div>
+        <p class="cart-total" id="cart-total">المجموع: 0 د.ك</p>
+        <button type="button" class="btn btn-yellow" id="checkout-btn" style="width:100%;margin-top:12px">إتمام الطلب عبر واتساب</button>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button type="button" data-nav="home" class="active"><span class="ico">🏠</span>الرئيسية</button>
+    <button type="button" data-nav="store"><span class="ico">🏬</span>المتجر</button>
+    <button type="button" data-nav="orders"><span class="ico">📦</span>طلباتي</button>
+    <button type="button" data-nav="cart"><span class="ico">🛒</span>السلة</button>
+    <button type="button" data-nav="menu"><span class="ico">☰</span>القائمة</button>
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="القائمة الجانبية">
+    <button type="button" class="close-drawer" id="close-drawer">✕</button>
+    <h4>التسوق</h4>
+    <button type="button" class="link" data-goto="cart">سلة التسوق</button>
+    <button type="button" class="link" data-goto="new">هواتف جديدة</button>
+    <button type="button" class="link" data-goto="used">مستعملة</button>
+    <button type="button" class="link" data-goto="repair">تتبع الصيانة</button>
+    <h4>الحقوق والسياسات</h4>
+  <a href="#policy-privacy" class="policy">خصوصية</a>
+  <a href="#policy-refund" class="policy">استرجاع</a>
+  <a href="#policy-warranty" class="policy">ضمان</a>
+  <a href="#policy-terms" class="policy">شروط</a>
+  <a href="#policy-ip" class="policy">حقوق ملكية</a>
+    <h4>تواصل</h4>
+    <a href="tel:+96555915581">اتصل — 55915581</a>
+    <a href="https://wa.me/96555915581" target="_blank" rel="noopener">واتساب</a>
+    <a href="https://maps.google.com/?q=Al+Jahra+Khan+Al+Khalili" target="_blank" rel="noopener">موقع المحل</a>
+  </aside>
+
+  <div id="policy-modals" class="hidden"></div>
+
+  <script>
+(function () {
+  const STORE_CART = "trend_jahra_cart_v1";
+  const STORE_ORDERS = "trend_jahra_orders_v1";
+  const STORE_PRODUCTS = "trend_jahra_extra_products_v1";
+
+  const WA = "96555915581";
+
+  const catalog = {
+    new: [
+      { id: "n1", name: "iPhone 15 128GB", price: 245, emoji: "📱" },
+      { id: "n2", name: "Samsung S24", price: 198, emoji: "📱" },
+      { id: "n3", name: "Redmi Note 13", price: 72, emoji: "📱" },
+      { id: "n4", name: "Honor 90", price: 95, emoji: "📱" },
+    ],
+    used: [
+      { id: "u1", name: "iPhone 12 Pro", price: 95, grade: "A", battery: "89%", emoji: "📲" },
+      { id: "u2", name: "Samsung A54", price: 58, grade: "B", battery: "82%", emoji: "📲" },
+      { id: "u3", name: "iPhone XR", price: 42, grade: "C", battery: "76%", emoji: "📲" },
+      { id: "u4", name: "Poco X5", price: 48, grade: "A", battery: "91%", emoji: "📲" },
+    ],
+    acc: [
+      { id: "a1", name: "شاحن سريع 65W", price: 12, emoji: "⚡" },
+      { id: "a2", name: "سماعة بلوتوث", price: 8, emoji: "🎧" },
+      { id: "a3", name: "حامل سيارة", price: 5, emoji: "🚗" },
+      { id: "a4", name: "كابل USB-C", price: 3, emoji: "🔗" },
+    ],
+    covers: [
+      { id: "c1", name: "كفر سيليكون فاخر", price: 4, emoji: "🛡️" },
+      { id: "c2", name: "كفر شفاف مقوى", price: 3, emoji: "🛡️" },
+      { id: "c3", name: "كفر محفظة", price: 6, emoji: "🛡️" },
+      { id: "c4", name: "كفر مضاد للصدمات", price: 5, emoji: "🛡️" },
+    ],
+  };
+
+  const tradeBase = {
+    "iPhone 14": 120,
+    "Samsung S23": 85,
+    "iPhone 11": 55,
+    "Redmi 12": 28,
+    "Huawei Nova": 35,
+  };
+
+  let cart = JSON.parse(localStorage.getItem(STORE_CART) || "[]");
+  let orders = JSON.parse(localStorage.getItem(STORE_ORDERS) || "[]");
+  let extraProducts = JSON.parse(localStorage.getItem(STORE_PRODUCTS) || "[]");
+
+  function saveCart() {
+    localStorage.setItem(STORE_CART, JSON.stringify(cart));
+    renderCartBadge();
+  }
+  function saveOrders() {
+    localStorage.setItem(STORE_ORDERS, JSON.stringify(orders));
+    renderOrders();
+  }
+  function saveExtra() {
+    localStorage.setItem(STORE_PRODUCTS, JSON.stringify(extraProducts));
+    renderGrids();
+  }
+
+  function addToCart(item) {
+    const ex = cart.find((x) => x.id === item.id);
+    if (ex) ex.qty += 1;
+    else cart.push({ ...item, qty: 1 });
+    saveCart();
+  }
+
+  function renderCartBadge() {
+    const n = cart.reduce((s, x) => s + x.qty, 0);
+    document.getElementById("cart-badge").textContent = String(n);
+  }
+
+  function cardHtml(p, opts) {
+    const meta = opts === "used"
+      ? `<span class="meta">حالة ${p.grade} • بطارية ${p.battery}</span>`
+      : "";
+    return `<div class="card" data-id="${p.id}">
+      <span class="emoji">${p.emoji || "📦"}</span>
+      <span class="name">${p.name}</span>
+      ${meta}
+      <span class="price">${p.price} د.ك</span>
+      <button type="button" class="btn btn-yellow btn-sm add" data-add='${JSON.stringify({ id: p.id, name: p.name, price: p.price })}'>أضف للسلة</button>
+    </div>`;
+  }
+
+  function renderGrids() {
+    const newList = [...catalog.new, ...extraProducts.filter((p) => p.cat === "new")];
+    document.getElementById("grid-new").innerHTML = newList.map((p) => cardHtml(p)).join("");
+    document.getElementById("grid-used").innerHTML = catalog.used.map((p) => cardHtml(p, "used")).join("");
+    document.getElementById("grid-acc").innerHTML = [
+      ...catalog.acc,
+      ...extraProducts.filter((p) => p.cat === "acc"),
+    ].map((p) => cardHtml(p)).join("");
+    document.getElementById("grid-covers").innerHTML = catalog.covers.map((p) => cardHtml(p)).join("");
+    bindAddButtons();
+  }
+
+  function bindAddButtons() {
+    document.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.onclick = () => {
+        addToCart(JSON.parse(btn.getAttribute("data-add")));
+        btn.textContent = "✓ أُضيف";
+        setTimeout(() => { btn.textContent = "أضف للسلة"; }, 800);
+      };
+    });
+  }
+
+  function renderCartPanel() {
+    const el = document.getElementById("cart-lines");
+    const panel = document.getElementById("panel-cart");
+    if (!cart.length) {
+      el.innerHTML = "<p style='color:var(--muted);font-size:13px'>السلة فارغة.</p>";
+      document.getElementById("cart-total").textContent = "المجموع: 0 د.ك";
+      panel.classList.remove("open");
+      return;
+    }
+    let total = 0;
+    el.innerHTML = cart
+      .map((x) => {
+        total += x.price * x.qty;
+        return `<div class="cart-line"><span>${x.name} × ${x.qty}</span><span>${x.price * x.qty} د.ك</span></div>`;
+      })
+      .join("");
+    document.getElementById("cart-total").textContent = `المجموع: ${total.toFixed(1)} د.ك`;
+  }
+
+  function renderOrders() {
+    const list = document.getElementById("orders-list");
+    const empty = document.getElementById("orders-empty");
+    if (!orders.length) {
+      list.innerHTML = "";
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+    list.innerHTML = orders
+      .map(
+        (o) => `<div class="order-item">
+        <div class="id">${o.id}</div>
+        <div style="font-size:12px;margin-top:4px;color:var(--muted)">${o.date}</div>
+        <div class="progress"><span style="width:${o.progress}%"></span></div>
+        <div style="font-size:12px">${o.status}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function scrollToSection(key) {
+    const el = document.querySelector(`[data-section="${key}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll(".cat-pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.cat === key);
+    });
+  }
+
+  function openDrawer(open) {
+    document.getElementById("drawer").classList.toggle("open", open);
+    document.getElementById("overlay").classList.toggle("open", open);
+  }
+
+  function genOrderId() {
+    const n = 1000 + Math.floor(Math.random() * 8999);
+    return "TA-" + n;
+  }
+
+  document.getElementById("checkout-btn").onclick = () => {
+    if (!cart.length) return;
+    const id = genOrderId();
+    const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    const lines = cart.map((x) => `${x.name} ×${x.qty} = ${x.price * x.qty} د.ك`).join("\n");
+    const msg = encodeURIComponent(
+      `طلب جديد ${id}\nشركة تريند الجهراء\n---\n${lines}\n---\nالمجموع: ${total.toFixed(1)} د.ك`
+    );
+    orders.unshift({
+      id,
+      date: new Date().toLocaleString("ar-KW", { timeZone: "Asia/Kuwait" }),
+      progress: 25,
+      status: "تم الإرسال — بانتظار تأكيد المحل",
+    });
+    saveOrders();
+    cart = [];
+    saveCart();
+    renderCartPanel();
+    alert(`تم إنشاء الطلب: ${id}\nسيتم فتح واتساب المحل.`);
+    window.open(`https://wa.me/${WA}?text=${msg}`, "_blank");
+    scrollToSection("orders");
+  };
+
+  document.getElementById("btn-cart").onclick = () => {
+    document.getElementById("panel-cart").classList.add("open");
+    renderCartPanel();
+    document.getElementById("panel-cart").scrollIntoView({ behavior: "smooth" });
+  };
+
+  document.getElementById("btn-menu").onclick = () => openDrawer(true);
+  document.getElementById("close-drawer").onclick = () => openDrawer(false);
+  document.getElementById("overlay").onclick = () => openDrawer(false);
+
+  document.querySelectorAll("[data-goto]").forEach((b) => {
+    b.onclick = () => {
+      openDrawer(false);
+      scrollToSection(b.dataset.goto);
+      if (b.dataset.goto === "cart") {
+        document.getElementById("panel-cart").classList.add("open");
+        renderCartPanel();
+      }
+    };
+  });
+
+  document.querySelectorAll(".cat-pill").forEach((pill) => {
+    pill.onclick = () => {
+      const cat = pill.dataset.cat;
+      if (cat === "home") scrollToSection("home");
+      else scrollToSection(cat);
+    };
+  });
+
+  document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const nav = btn.dataset.nav;
+      if (nav === "menu") openDrawer(true);
+      else if (nav === "cart") {
+        document.getElementById("panel-cart").classList.add("open");
+        renderCartPanel();
+        document.getElementById("panel-cart").scrollIntoView({ behavior: "smooth" });
+      } else if (nav === "store") scrollToSection("new");
+      else if (nav === "orders") scrollToSection("orders");
+      else scrollToSection("home");
+    };
+  });
+
+  document.getElementById("go-new").onclick = () => scrollToSection("new");
+  document.getElementById("go-repair").onclick = () => scrollToSection("repair");
+
+  const colors = [
+    { name: "أسود", hex: "#000000" },
+    { name: "أصفر", hex: "#FFC400" },
+    { name: "أزرق", hex: "#2563eb" },
+    { name: "أبيض", hex: "#ffffff" },
+  ];
+  const dots = document.getElementById("color-dots");
+  const preview = document.getElementById("cover-preview");
+  colors.forEach((c, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "color-dot" + (i === 0 ? " active" : "");
+    d.style.background = c.hex;
+    d.title = c.name;
+    d.onclick = () => {
+      preview.style.background = c.hex;
+      document.querySelectorAll(".color-dot").forEach((x) => x.classList.remove("active"));
+      d.classList.add("active");
+    };
+    dots.appendChild(d);
+  });
+
+  const tradeSel = document.getElementById("trade-device");
+  Object.keys(tradeBase).forEach((k) => {
+    const o = document.createElement("option");
+    o.value = k;
+    o.textContent = k;
+    tradeSel.appendChild(o);
+  });
+
+  document.getElementById("trade-calc").onclick = () => {
+    const dev = tradeSel.value;
+    const mult = parseFloat(document.getElementById("trade-grade").value);
+    const val = Math.round(tradeBase[dev] * mult);
+    document.getElementById("trade-result").textContent = `سعر شراء تقريبي لـ ${dev}: ${val} د.ك — للتأكيد زُر المحل أو واتساب.`;
+  };
+
+  document.getElementById("calc-repair").onclick = () => {
+    const base = parseFloat(document.getElementById("repair-type").value);
+    const model = document.getElementById("repair-model").value.trim() || "جهازك";
+    const extra = model.toLowerCase().includes("iphone") ? 15 : 0;
+    document.getElementById("repair-result").textContent = `تقدير صيانة ${model}: من ${base + extra} إلى ${base + extra + 20} د.ك (تقريبي).`;
+  };
+
+  document.getElementById("track-btn").onclick = () => {
+    const t = document.getElementById("track-id").value.trim();
+    const found = orders.find((o) => o.id === t);
+    document.getElementById("track-result").textContent = found
+      ? `${found.id}: ${found.status} (${found.progress}%)`
+      : t
+        ? "لم يُعثر على الطلب محلياً — اتصل بالمحل إن كان طلب صيانة قديماً."
+        : "أدخل رقم الطلب.";
+  };
+
+  document.getElementById("admin-add").onclick = () => {
+    const name = document.getElementById("admin-name").value.trim();
+    const price = parseFloat(document.getElementById("admin-price").value);
+    const cat = document.getElementById("admin-cat").value;
+    if (!name || !price) return alert("أكمل الاسم والسعر.");
+    extraProducts.push({
+      id: "x" + Date.now(),
+      name,
+      price,
+      cat,
+      emoji: cat === "new" ? "📱" : "🔌",
+    });
+    saveExtra();
+    document.getElementById("admin-name").value = "";
+    document.getElementById("admin-price").value = "";
+    alert("تمت إضافة المنتج (محفوظ على هذا الجهاز).");
+  };
+
+  document.getElementById("search").oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".card").forEach((card) => {
+      const name = card.querySelector(".name")?.textContent.toLowerCase() || "";
+      card.style.display = !q || name.includes(q) ? "" : "none";
+    });
+  };
+
+  document.querySelectorAll("a.policy").forEach((a) => {
+    a.onclick = (ev) => {
+      ev.preventDefault();
+      openDrawer(false);
+      const titles = {
+        "#policy-privacy": "سياسة الخصوصية",
+        "#policy-refund": "سياسة الاسترجاع",
+        "#policy-warranty": "الضمان",
+        "#policy-terms": "الشروط",
+        "#policy-ip": "حقوق الملكية",
+      };
+      alert(titles[a.getAttribute("href")] + "\n\nنص سياسة توضيحي — راجع المحل للنسخة الرسمية.\nشركة تريند الجهراء — الجهراء.");
+    };
+  });
+
+  function tickClock() {
+    const now = new Date();
+    const s = now.toLocaleString("en-GB", {
+      timeZone: "Asia/Kuwait",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    document.getElementById("live-clock").textContent = s;
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  renderGrids();
+  renderCartBadge();
+  renderOrders();
+  renderCartPanel();
+})();
+  </script>
+</body>
+</html>

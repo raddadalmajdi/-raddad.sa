@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مكتبة النماذج - روابط العملاء | raddad.sa</title>
+    <meta name="theme-color" content="#042f2e">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="stylesheet" href="/css/site.css?v=20261130e">
+    <link rel="stylesheet" href="/css/platform.css">
+    <link rel="stylesheet" href="/css/admin-cockpit.css">
+    <link rel="stylesheet" href="/css/admin-demo-links.css?v=20261130">
+</head>
+<body class="platform-body platform-body--admin platform-body--demo-links" data-allow-admin-nav="1">
+
+    <header class="site-nav no-print">
+        <div class="site-nav__inner">
+            <a class="nav-brand" href="/"><img class="nav-logo" src="/assets/logo.png" alt="" width="40" height="42"><span>رّداد · مكتبة النماذج</span></a>
+            <nav class="nav-panel" id="main-nav" aria-label="التنقل">
+                <a href="/admin.html">لوحة الأدمن</a>
+                <a href="/login.html" data-nav-auth>تسجيل الدخول</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section class="ck-login-screen" data-admin-login>
+            <div class="ck-login-card">
+                <h1>مكتبة النماذج - روابط العملاء</h1>
+                <p class="ck-login-card__sub">أدمن فقط</p>
+                <p class="status-banner status-banner--ok" data-config-status>جاري التحميل…</p>
+                <form id="admin-login-form" class="form-grid">
+                    <div class="field">
+                        <label for="admin-email">البريد</label>
+                        <input id="admin-email" name="email" type="email" value="raddadalmajdi@gmail.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="admin-password">كلمة المرور</label>
+                        <input id="admin-password" name="password" type="password" lang="en" minlength="6" required>
+                    </div>
+                    <button type="button" class="ck-login-btn" id="admin-login-btn">دخول</button>
+                    <p class="form-message" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <div class="demo-links-wrap" data-demo-workspace hidden>
+            <div class="demo-links-toolbar no-print">
+                <h1 style="margin:0;font-size:1.35rem;">مكتبة النماذج - روابط العملاء</h1>
+                <div class="demo-links-toolbar__actions">
+                    <a class="btn-secondary" href="/admin.html">← لوحة الأدمن</a>
+                    <button type="button" class="btn-primary" data-demo-open-create>إضافة نموذج جديد</button>
+                    <button type="button" class="btn-logout" data-logout>خروج</button>
+                </div>
+            </div>
+
+            <p class="muted" style="margin:8px 0 16px;font-size:0.9rem;">روابط تجريبية لمدة 14 يوماً — للمعاينة فقط، بدون تسجيل أو تذاكر.</p>
+            <div data-demo-links-table></div>
+        </div>
+    </main>
+
+    <div id="demo-create-modal" class="demo-links-modal" data-demo-modal hidden>
+        <div class="demo-links-modal__backdrop" data-demo-close-modal></div>
+        <div class="demo-links-modal__card" role="dialog" aria-labelledby="demo-create-title" aria-modal="true">
+            <h2 id="demo-create-title" style="margin-top:0;">إضافة نموذج جديد</h2>
+            <form id="demo-create-form" class="form-grid">
+                <div class="field">
+                    <label for="demo-client-name">اسم العميل</label>
+                    <input id="demo-client-name" name="clientName" required autocomplete="organization">
+                </div>
+                <div class="field">
+                    <label for="demo-project-name">اسم المشروع</label>
+                    <input id="demo-project-name" name="projectName" required>
+                </div>
+                <div class="field">
+                    <label for="demo-template-select">ملف النموذج (من docs)</label>
+                    <select id="demo-template-select" name="sourcePath" required></select>
+                </div>
+                <div class="demo-links-modal__actions">
+                    <button type="button" class="btn-secondary" data-demo-close-modal>إلغاء</button>
+                    <button type="submit" class="btn-primary">إنشاء الرابط</button>
+                </div>
+                <p class="form-message" hidden></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/firebase-config.js"></script>
+    <script type="module" src="/js/navAuth.bundle.js"></script>
+    <script type="module" src="/js/adminDemoLinks.bundle.js"></script>
+</body>
+</html>

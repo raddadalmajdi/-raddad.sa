@@ -194,5 +194,40 @@ service cloud.firestore {
       allow update: if isAdmin();
       allow delete: if isAdmin();
     }
+
+    match /demoLinks/{slug} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'clientName', 'projectName', 'slug', 'url', 'sourcePath',
+          'createdAt', 'expiresAt', 'status'
+        ])
+        && request.resource.data.slug == slug
+        && request.resource.data.clientName is string
+        && request.resource.data.clientName.size() >= 2
+        && request.resource.data.clientName.size() <= 120
+        && request.resource.data.projectName is string
+        && request.resource.data.projectName.size() >= 2
+        && request.resource.data.projectName.size() <= 200
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 300
+        && request.resource.data.sourcePath is string
+        && request.resource.data.sourcePath.size() <= 300
+        && request.resource.data.status in ['نشط', 'منتهي']
+        && (!('htmlContent' in request.resource.data)
+          || (request.resource.data.htmlContent is string
+            && request.resource.data.htmlContent.size() <= 900000));
+      allow update: if isAdmin()
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.clientName == resource.data.clientName
+        && request.resource.data.projectName == resource.data.projectName
+        && request.resource.data.url == resource.data.url
+        && request.resource.data.sourcePath == resource.data.sourcePath
+        && request.resource.data.status in ['نشط', 'منتهي']
+        && (!('htmlContent' in request.resource.data)
+          || (request.resource.data.htmlContent is string
+            && request.resource.data.htmlContent.size() <= 900000));
+      allow delete: if isAdmin();
+    }
   }
 }
